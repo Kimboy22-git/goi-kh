@@ -98,9 +98,18 @@ input[type=file]{display:none}
   <label>Ghi chú (không bắt buộc)</label><textarea id="iNote" rows="2"></textarea>
   <div class="row2"><button class="no" id="dNo">Huỷ</button><button class="ok" id="dOk">Lưu</button></div>
 </dialog>
+<dialog id="dPin">
+  <h3 id="pT">Nhập mã PIN</h3>
+  <div class="meta" id="pS"></div>
+  <label>Mã PIN (8 ký tự, do quản trị cấp riêng cho bạn)</label>
+  <input id="iPin" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="VD: AB12-CD34" style="text-transform:uppercase;letter-spacing:.08em">
+  <div class="meta" id="pE" style="color:var(--bad);min-height:20px;margin-top:6px"></div>
+  <div class="row2"><button class="no" id="pNo">Huỷ</button><button class="ok" id="pOk">Mở khoá</button></div>
+</dialog>
 <div class="toast" id="toast"></div>
 
 <script src="xlsx.full.min.js"></script>
+<script src="fflate.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
