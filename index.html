@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gọi KH">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Danh sách gọi khách FTTH</title>
+<style>
+:root{color-scheme:light;--bg:#f2f4f7;--card:#fff;--ink:#16191d;--muted:#667085;--line:#e3e7ee;--acc:#1f4e78;--acc2:#257de0;--soft:#e8f0f8;--ok:#0a8f1f;--bad:#c62828;--warn:#b54708;--hi:#fdecec}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1115;--card:#1a1d23;--ink:#eef0f3;--muted:#98a2b3;--line:#2c313a;--acc:#7fb2e5;--acc2:#4b9cf0;--soft:#1e2c3d;--ok:#3ecf5a;--bad:#ff6b6b;--warn:#f5a524;--hi:#3a1f22}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+@media (prefers-color-scheme:dark){header{background:#16324d}}
+header h1{font-size:17px;margin:0;font-weight:700}
+header .s{font-size:13px;opacity:.85;margin-top:1px}
+.prog{height:5px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:#7ee08a;width:0;transition:width .3s}
+nav{display:flex;gap:6px;padding:10px 12px 4px;position:sticky;top:var(--hh,64px);z-index:4;background:var(--bg)}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 6px;font:600 14px inherit;font-family:inherit}
+nav button.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+main{padding:6px 12px calc(110px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:10px 0}
+.card.done{opacity:.75}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.num{font-size:13px;color:var(--muted);font-weight:600}
+.rr{font-size:12.5px;font-weight:700;border-radius:10px;padding:2px 8px;background:var(--soft);white-space:nowrap}
+.rr.h{background:var(--hi);color:var(--bad)}
+.tb{font-size:18px;font-weight:700;word-break:break-all;margin:2px 0}
+.ly{font-weight:600;margin:4px 0 2px}
+.meta{font-size:13.5px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.ls{font-size:12.5px;color:var(--muted);margin-top:4px}
+.copy{display:flex;gap:8px;margin:8px 0 2px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font:500 13.5px inherit;font-family:inherit}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.acts button{border:0;border-radius:10px;padding:11px 6px;font:600 14.5px inherit;font-family:inherit;color:#fff}
+.b-hen{background:#257de0}.b-tra{background:#0a8f1f}.b-kn{background:#8a94a6}.b-khac{background:#b54708}
+.res{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft);font-weight:600;font-size:14.5px}
+.res button{background:none;border:0;color:var(--acc2);font:600 14px inherit;font-family:inherit}
+.empty{text-align:center;color:var(--muted);padding:40px 20px}
+.start{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin-top:14px}
+.start h2{margin:0 0 6px;font-size:20px}
+.start ol{padding-left:20px;margin:10px 0 0;color:var(--ink)}
+.start li{margin:6px 0}
+.big{display:block;width:100%;border:0;border-radius:12px;background:var(--acc2);color:#fff;font:700 17px inherit;font-family:inherit;padding:15px;margin-top:14px}
+.ghost{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 15px inherit;font-family:inherit;padding:12px;margin-top:10px}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+footer button{flex:1;border:0;border-radius:12px;padding:13px 8px;font:700 15px inherit;font-family:inherit}
+#bOpen{background:var(--soft);color:var(--ink)}
+#bSend{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){#bSend{background:#2f6ea8}}
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 10px}
+dialog label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+dialog input,dialog textarea,dialog select{width:100%;font:16px inherit;font-family:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row2{display:flex;gap:8px;margin-top:14px}
+.row2 button{flex:1;border:0;border-radius:10px;padding:12px;font:700 15px inherit;font-family:inherit}
+.ok{background:var(--acc2);color:#fff}.no{background:var(--bg);color:var(--ink);border:1px solid var(--line)!important}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:.95}
+input[type=file]{display:none}
+.days{margin-top:16px}
+.days h3{font-size:15px;margin:0 0 6px}
+.days button{display:flex;justify-content:space-between;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;margin:6px 0;font:500 14.5px inherit;font-family:inherit}
+</style>
+</head>
+<body>
+<header id="hd">
+  <h1 id="title">Danh sách gọi khách FTTH</h1>
+  <div class="s" id="sub">Chưa có danh sách</div>
+  <div class="prog"><i id="pg"></i></div>
+</header>
+<nav id="nav" style="display:none">
+  <button data-t="goi" class="on">Gọi <span id="nGoi"></span></button>
+  <button data-t="nhac">Nhắc tin <span id="nNhac"></span></button>
+  <button data-t="xong">Đã xong <span id="nXong"></span></button>
+</nav>
+<main id="main"></main>
+<footer>
+  <button id="bOpen">📂 Mở file</button>
+  <button id="bSend">📤 Gửi kết quả</button>
+</footer>
+<input type="file" id="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple>
+
+<dialog id="dlg">
+  <h3 id="dT">Kết quả</h3>
+  <div id="dHen"><label>Khách hẹn trả ngày</label><input type="date" id="iHen"></div>
+  <div id="dKhac"><label>Lý do</label>
+    <select id="iKhac"><option>Không liên lạc được / sai số</option><option>Khách từ chối trả</option><option>Khách báo lỗi dịch vụ</option><option>Khách muốn cắt hủy</option><option>Đã nhắn tin / Zalo</option><option>Khác</option></select></div>
+  <label>Ghi chú (không bắt buộc)</label><textarea id="iNote" rows="2"></textarea>
+  <div class="row2"><button class="no" id="dNo">Huỷ</button><button class="ok" id="dOk">Lưu</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
