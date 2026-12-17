@@ -96,6 +96,7 @@
     });
   }
   /* chọn tên trong file có nhiều người */
+  function dvName(x) { return /^(nhóm|khu vực|kv|đơn vị|tổ)\s/i.test(String(x || "")) ? x : "Đơn vị " + x; }
   function pick(d, ents) {
     return new Promise(function (res) {
       $("nav").style.display = "none";
@@ -155,7 +156,7 @@
       $("dvBack").onclick = function () { dvSel = null; render(); window.scrollTo(0, 0); };
       return;
     }
-    $("title").textContent = "Đơn vị " + l.cn;
+    $("title").textContent = dvName(l.cn);
     $("sub").textContent = "Ngày " + dm(l.ngay) + " · " + l.cns.length + " CNKD · gọi " + tg + " · nhắn " + tn;
     $("main").innerHTML = '<div class="days"><h3>Danh sách hôm nay của các CNKD (chỉ xem)</h3>' + l.cns.map(function (c, i) {
       var g = c.items.filter(function (it) { return it.how === "goi"; }).length, hi = c.items.filter(function (it) { return it.rr >= 70; }).length;
@@ -193,7 +194,7 @@
     if (ids.length < 2 && (ids.length === 0 || ids[0] === st.active)) return who;
     return '<div class="days"><h3>Các danh sách đã mở</h3>' + ids.map(function (id) {
       var l = st.lists[id], d = Object.keys(l.res).length;
-      return '<button data-day="' + esc(id) + '"><span>' + (id === st.active ? "▶ " : "") + (l.kind === "dv" ? "Đơn vị " : "") + esc(l.cn) + " · " + dm(l.ngay) + "</span><span>" + (l.kind === "dv" ? l.cns.length + " CNKD" : d + "/" + l.items.length) + "</span></button>";
+      return '<button data-day="' + esc(id) + '"><span>' + (id === st.active ? "▶ " : "") + esc(l.kind === "dv" ? dvName(l.cn) : l.cn) + " · " + dm(l.ngay) + "</span><span>" + (l.kind === "dv" ? l.cns.length + " CNKD" : d + "/" + l.items.length) + "</span></button>";
     }).join("") + "</div>" + who;
   }
   function bindDays() {
