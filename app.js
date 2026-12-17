@@ -15,6 +15,7 @@
 
   /* ---------- mở file do điều hành gửi ---------- */
   $("bOpen").onclick = function () { $("file").click(); };
+  var pend = null; // file nhiều CNKD đang chờ chọn tên
   $("file").onchange = function () {
     var fs = Array.prototype.slice.call($("file").files); $("file").value = "";
     var ok = 0, last = null;
@@ -24,17 +25,42 @@
       f.arrayBuffer().then(function (b) {
         try {
           var wb = XLSX.read(new Uint8Array(b), { type: "array" });
-          var ws = wb.Sheets["_data"]; if (!ws) throw new Error("File này không phải danh sách gọi (thiếu dữ liệu cho app).");
+          var ws = wb.Sheets["_data"]; if (!ws) throw new Error("File này không phải danh sách gọi (thiếu dữ liệu cho app). Nếu là file kết quả thì gửi lại cho điều hành.");
           var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true }), js = rows.map(function (r) { return r[0] || ""; }).join("");
           var d = JSON.parse(js); if (d.app !== "goi-ftth") throw new Error("Sai loại file.");
-          var id = d.cn + "|" + d.ngay, old = st.lists[id];
-          st.lists[id] = { cn: d.cn, kv: d.kv, ngay: d.ngay, items: d.items, res: old ? old.res : {}, opened: Date.now() };
-          ok++; last = id;
+          if (d.lists) { // v2: một file cho cả khu vực, mỗi CNKD một danh sách
+            var me = st.me && d.lists.filter(function (x) { return x.cn.toLowerCase() === st.me.toLowerCase(); })[0];
+            if (me) { put(d, me); ok++; last = me.cn + "|" + d.ngay; }
+            else { pend = d; fs = []; if (ok) { st.active = last; save(); } showPick(); return; }
+          } else { put(d, d); ok++; last = d.cn + "|" + d.ngay; }
         } catch (e) { alert(f.name + ": " + (e.message || e)); }
         next();
-      });
+      }, function () { alert("Không đọc được file " + f.name + ". Hãy lưu file vào máy rồi mở lại."); next(); });
     })();
   };
+  function put(d, x) {
+    var id = x.cn + "|" + d.ngay, old = st.lists[id];
+    st.lists[id] = { cn: x.cn, kv: d.kv, ngay: d.ngay, items: x.items || [], res: old ? old.res : {}, opened: Date.now() };
+  }
+  function showPick() {
+    var d = pend; $("nav").style.display = "none";
+    $("title").textContent = "Chọn tên của bạn"; $("sub").textContent = (d.kv || "") + " · ngày " + dm(d.ngay) + " · " + d.lists.length + " CNKD"; $("pg").style.width = "0";
+    $("main").innerHTML = '<div class="start"><h2>Bạn là ai?</h2><div>File này có danh sách của cả khu vực. Chọn mã CNKD của bạn, lần sau app tự mở đúng danh sách.</div>' +
+      '<input id="pickQ" placeholder="Gõ vài chữ trong mã CNKD…" style="width:100%;font-size:17px;padding:12px;margin:12px 0;border:1px solid #c9b48a;border-radius:10px;box-sizing:border-box">' +
+      '<div class="days" id="pickL" style="margin-top:0"></div></div>';
+    var draw = function () {
+      var q = $("pickQ").value.trim().toLowerCase();
+      var xs = d.lists.filter(function (x) { return !q || x.cn.toLowerCase().indexOf(q) >= 0; });
+      $("pickL").innerHTML = xs.map(function (x) { return '<button data-pk="' + esc(x.cn) + '"><span>' + esc(x.cn) + "</span><span>" + (x.items || []).length + " khách</span></button>"; }).join("") || '<div class="empty">Không thấy tên này trong file.</div>';
+    };
+    $("pickQ").oninput = draw; draw();
+    $("pickL").onclick = function (e) {
+      var b = e.target.closest("[data-pk]"); if (!b) return;
+      var cn = b.getAttribute("data-pk"), x = d.lists.filter(function (y) { return y.cn === cn; })[0];
+      st.me = cn; put(d, x); st.active = cn + "|" + d.ngay; pend = null; prune(); save(); tab = "goi"; render(); window.scrollTo(0, 0);
+      toast("Đã mở danh sách của " + cn);
+    };
+  }
   function prune() { // giữ 10 danh sách gần nhất
     var ids = Object.keys(st.lists).sort(function (a, b) { return st.lists[b].ngay.localeCompare(st.lists[a].ngay) || st.lists[b].opened - st.lists[a].opened; });
     ids.slice(10).forEach(function (id) { delete st.lists[id]; });
@@ -58,7 +84,7 @@
       var r = l.res[x.it.tb]; return tab === "xong" ? !!r : !r && x.it.how === tab;
     });
     var h = list.map(function (x, k) { return cardHtml(x.it, x.i, k + 1, l.res[x.it.tb]); }).join("");
-    if (!list.length) h = '<div class="empty">' + (tab === "xong" ? "Chưa xử lý khách nào." : "Đã xử lý hết khách trong mục này 👍") + "</div>";
+    if (!list.length) h = '<div class="empty">' + (!l.items.length ? "Hôm nay không có khách đến lịch liên hệ." : tab === "xong" ? "Chưa xử lý khách nào." : "Đã xử lý hết khách trong mục này 👍") + "</div>";
     h += daysHtml();
     $("main").innerHTML = h; bindDays();
   }
@@ -68,6 +94,7 @@
       '<div class="top"><span class="num">#' + k + " · " + esc(it.nhom) + '</span><span class="rr' + (hi ? " h" : "") + '">Rủi ro ' + it.rr + "%</span></div>" +
       '<div class="tb">' + esc(it.tb) + "</div>" +
       '<div class="ly">' + esc(it.ly) + "</div>" +
+      (it.tt && !/bình thường/i.test(it.tt) ? '<div class="ls" style="color:#b3261e;font-weight:600">Trạng thái TB: ' + esc(it.tt) + "</div>" : "") +
       '<div class="meta">Cước <b>' + fmt(it.cuoc) + " đ</b> · Chặn <b>" + esc(it.chan) + "</b>" + (it.quen ? " · Hay trả <b>" + esc(it.quen) + "</b>" : "") + "</div>" +
       (it.ls ? '<div class="ls">' + esc(it.ls) + "</div>" : "") +
       '<div class="copy"><button class="chip" data-cp="' + esc(it.tb) + '">📋 Chép thuê bao</button>' + (it.hd ? '<button class="chip" data-cp="' + esc(it.hd) + '">📋 Mã HĐ ' + esc(it.hd) + "</button>" : "") + "</div>" +
@@ -86,13 +113,15 @@
   }
   function daysHtml() {
     var ids = Object.keys(st.lists).sort(function (a, b) { return st.lists[b].ngay.localeCompare(st.lists[a].ngay); });
-    if (ids.length < 2 && (ids.length === 0 || ids[0] === st.active)) return "";
+    var who = st.me ? '<div class="meta" style="margin:14px 0 4px">Đang dùng tên <b>' + esc(st.me) + '</b> · <a href="#" id="chgMe">Đổi tên</a></div>' : "";
+    if (ids.length < 2 && (ids.length === 0 || ids[0] === st.active)) return who;
     return '<div class="days"><h3>Các danh sách đã mở</h3>' + ids.map(function (id) {
       var l = st.lists[id], d = Object.keys(l.res).length;
       return '<button data-day="' + esc(id) + '"><span>' + (id === st.active ? "▶ " : "") + esc(l.cn) + " · " + dm(l.ngay) + "</span><span>" + d + "/" + l.items.length + "</span></button>";
-    }).join("") + "</div>";
+    }).join("") + "</div>" + who;
   }
-  function bindDays() { document.querySelectorAll("[data-day]").forEach(function (b) { b.onclick = function () { st.active = b.getAttribute("data-day"); save(); tab = "goi"; render(); window.scrollTo(0, 0); }; }); }
+  function bindDays() {
+    var c = $("chgMe"); if (c) c.onclick = function (e) { e.preventDefault(); if (confirm("Bỏ tên " + st.me + "? Lần mở file khu vực tới app sẽ hỏi lại tên.")) { delete st.me; save(); render(); } }; document.querySelectorAll("[data-day]").forEach(function (b) { b.onclick = function () { st.active = b.getAttribute("data-day"); save(); tab = "goi"; render(); window.scrollTo(0, 0); }; }); }
 
   $("main").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -129,6 +158,7 @@
   /* ---------- gửi kết quả: tạo file Excel rồi chia sẻ qua Zalo ---------- */
   $("bSend").onclick = function () {
     var l = L(); if (!l) { toast("Chưa có danh sách"); return; }
+    if (l.items.length && !Object.keys(l.res).length && !confirm("Chưa ghi kết quả khách nào. Vẫn gửi file?")) return;
     var rows = [["CNKD", "Ngày danh sách", "Thuê bao", "Mã HĐ", "Cách", "Kết quả", "Hẹn trả ngày", "Lý do", "Ghi chú", "Thời điểm ghi", "Rủi ro (%)", "Cước (đ)"]];
     l.items.forEach(function (it) {
       var r = l.res[it.tb] || {};
