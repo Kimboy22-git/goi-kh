@@ -45,7 +45,7 @@
   function render() {
     var l = L();
     document.documentElement.style.setProperty("--hh", $("hd").offsetHeight + "px");
-    if (!l) { $("nav").style.display = "none"; $("title").textContent = "Danh sách gọi khách FTTH"; $("sub").textContent = "Chưa có danh sách"; $("pg").style.width = "0"; $("main").innerHTML = startHtml(); bindDays(); return; }
+    if (!l) { $("nav").style.display = "none"; $("title").textContent = "Danh sách khách cần liên hệ"; $("sub").textContent = "Chưa có danh sách"; $("pg").style.width = "0"; $("main").innerHTML = startHtml(); bindDays(); return; }
     $("nav").style.display = "flex";
     var done = 0, ng = 0, nn = 0, nx = 0;
     l.items.forEach(function (it) { var r = l.res[it.tb]; if (r) { done++; nx++; } else if (it.how === "goi") ng++; else nn++; });
@@ -76,7 +76,7 @@
       "</div>";
   }
   function startHtml() {
-    return '<div class="start"><h2>Chào bạn 👋</h2><div>Mỗi sáng bạn nhận 1 file danh sách qua Zalo. Mở file đó bằng app này để gọi khách theo thứ tự.</div>' +
+    return '<div class="start"><h2>Hướng dẫn sử dụng</h2><div>Mỗi sáng bạn nhận 1 file danh sách qua Zalo. Mở file đó bằng app này để gọi khách theo thứ tự.</div>' +
       "<ol><li>Trong Zalo, bấm vào file <b>…_dd-mm.xlsx</b> rồi chọn <b>Lưu vào Tệp</b> (iPhone) hoặc <b>Tải về</b> (Android).</li>" +
       "<li>Bấm <b>Mở file</b> bên dưới, chọn file vừa lưu.</li>" +
       "<li>Gọi từ trên xuống. Gọi xong bấm kết quả cho từng khách.</li>" +
