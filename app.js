@@ -425,7 +425,13 @@
     if (mode === "view") badge(0);
   }
   function badge(n) { var b = $("nLh"); b.hidden = !n; b.textContent = n > 99 ? "99+" : n; }
-  function render() {
+  function render() { render0(); avatar(); var g = $("pg"); g.parentNode.style.display = (g.style.width === "0" || g.style.width === "0px" || !g.style.width) && !/còn/.test($("sub").textContent) ? "none" : ""; }
+  function avatar() {
+    var w = String($("title").textContent || "").trim().split(/\s+/).filter(Boolean), l = L(), t = "";
+    if (l && w.length) t = (w.length > 1 ? w[w.length - 2][0] + w[w.length - 1][0] : w[0].slice(0, 2)).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "D");
+    $("av").innerHTML = t ? esc(t.toUpperCase()) : ic("user"); 
+  }
+  function render0() {
     var l = L();
     if (help || !l) {
       bar("view"); badge(0); $("title").textContent = "Danh sách khách cần liên hệ"; $("sub").textContent = l ? "Hướng dẫn sử dụng" : "Chưa có danh sách"; $("pg").style.width = "0";
