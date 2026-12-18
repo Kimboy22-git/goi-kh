@@ -214,14 +214,16 @@
       function add(t, z) { if (t >= 0 && t <= day && t >= win0 && t > hd && (!pk || z < pk.z || (z === pk.z && t > pk.t))) pk = { t: t, z: z }; }
       if (C < M.T4) add(M.T4, 0);
       add(c[9], 1);
-      if (s !== "DH" || (quen >= 0 && quen < c[8])) add(c[8], 2);
-      add(c[6], 3); add(c[7], 4);
+      if (day < C) { /* lượt trước chặn chỉ còn giá trị khi chưa tới ngày chặn */
+        if (s !== "DH" || (quen >= 0 && quen < c[8])) add(c[8], 2);
+        add(c[6], 3); add(c[7], 4);
+      }
       var how = "goi", ly = "", pri = 0, rr = null;
       if (pk) {
         if (pk.z === 0) ly = "Chốt cuối tháng, đã qua ngày chặn";
         else if (pk.z === 1) ly = "Đã qua ngày chặn 2 ngày";
-        else if (pk.z === 2) ly = s === "DH" ? "Sắp chặn, đã qua ngày hay trả" : "Mai là ngày chặn";
-        else if (pk.z === 3) ly = s === "MOI" ? "Khách mới: hướng dẫn cách trả" : s === "NO" ? "Tháng trước chưa trả: liên hệ sớm" : "Hay trả chậm: liên hệ sớm";
+        else if (pk.z === 2) ly = (C - day <= 1 ? "Mai là ngày chặn" : "Còn " + (C - day) + " ngày đến ngày chặn") + (s === "DH" ? ", đã qua ngày hay trả" : "");
+        else if (pk.z === 3) ly = s === "MOI" ? "Khách mới: hướng dẫn cách trả" : s === "NO" ? "Tháng trước chưa trả: liên hệ sớm" : s === "TT" ? "Có tháng trả chậm: nhắc trước ngày chặn" : "Hay trả chậm: liên hệ sớm";
         else { how = "nhac"; ly = s === "TT" ? "Sắp tới ngày hay trả" : "Đã qua ngày hay trả 2 ngày"; }
         if (pk.t < day) ly += " (lịch " + ds(pk.t) + ")";
       }
@@ -233,7 +235,7 @@
         } else if (day > hn && day - hn <= 3 && hd <= hn) { pk = { t: day }; ly = "Lỡ hẹn trả ngày " + ds(hn); how = "goi"; pri = 1; rr = 92; }
       } else if (R && R.kq === "kn") {
         var nw = nextWork(M, R.d);
-        if (!pk && day >= nw && day <= nw + 2 && day - C <= 3) { pk = { t: day }; ly = "Gọi lại: " + ds(R.d) + " không nghe máy"; how = "goi"; pri = 1; }
+        if (!pk && day >= nw && day <= nw + 2 && day < C) { pk = { t: day }; ly = "Gọi lại: " + ds(R.d) + " không nghe máy"; how = "goi"; pri = 1; }
         else if (pk) ly += " · lần trước không nghe máy";
       }
       if (!pk) return;
@@ -250,9 +252,10 @@
     return { k: it.k, tb: c[0] || c[1], hd: c[0] ? c[1] : "", how: it.how, ly: it.ly, rr: it.rr, chan: ds(c[3]), chanN: c[3], quen: ds(c[5]), cuoc: c[2], nhom: M.segName[M.seg[c[4]]] || "", ls: histTxt(M, c[12]), tt: c[11], sdt: c[13] || "" };
   }
   function nextTouch(l, c, T) {
-    var M = l.meta, s = M.seg[c[4]], C = c[3], ts = [c[9], c[6], c[7]];
-    if (C < M.T4) ts.push(M.T4);
+    var M = l.meta, s = M.seg[c[4]], C = c[3], ts = [c[6], c[7]];
     if (s !== "DH" || (c[5] >= 0 && c[5] < c[8])) ts.push(c[8]);
+    ts = ts.filter(function (t) { return t < C; }).concat([c[9]]);
+    if (C < M.T4) ts.push(M.T4);
     ts = ts.filter(function (t) { return t >= T; }).sort(function (a, b) { return a - b; });
     return ts.length ? ts[0] : -1;
   }
