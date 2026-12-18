@@ -43,6 +43,7 @@
 
   /* ---------- mở file do điều hành gửi ---------- */
   var ROLE = { tvv: "TVV", tdv: "Trưởng đơn vị" };
+  function roleName(u) { return (u.vt === "tdv" && u.rl) || ROLE[u.vt] || ""; }
   $("file").onchange = function () {
     var fs = Array.prototype.slice.call($("file").files); $("file").value = "";
     var ok = 0, last = null;
@@ -83,7 +84,7 @@
   }
   function putDv(d, u, o) {
     var id = "dv:" + u.ma + "|" + d.ngay;
-    st.lists[id] = { kind: "dv", ma: u.ma, cn: o.dv, kv: o.kv || d.kv, ngay: d.ngay, cns: o.cns || [], items: [], res: {}, opened: Date.now() };
+    st.lists[id] = { kind: "dv", ma: u.ma, ten: u.ten || "", rl: roleName(u), cn: o.dv, kv: o.kv || d.kv, ngay: d.ngay, cns: o.cns || [], items: [], res: {}, opened: Date.now() };
     return id;
   }
   /* ---------- mở khoá bằng mã PIN ---------- */
@@ -105,7 +106,7 @@
       var first = u === mine && st.pin ? unseal(d, u, st.pin).then(function (o) { return { o: o, pin: st.pin }; }, function () { return null; }) : Promise.resolve(null);
       return first.then(function (r) { return r || askPin(d, u, u === mine && st.pin ? "Mã PIN đã đổi, hãy nhập mã mới." : ""); }).then(function (r) {
         if (!r) return null;
-        st.me = u.ma; st.pin = normPin(r.pin); st.role = u.vt; st.myName = u.ten || "";
+        st.me = u.ma; st.pin = normPin(r.pin); st.role = u.vt; st.myName = u.ten || ""; st.rl = u.rl || "";
         if (onOpen) return onOpen(d, u, r.o);
         return u.vt === "tdv" ? putDv(d, u, r.o) : put(d, { cn: r.o.cn, items: r.o.items, ten: u.ten });
       });
@@ -115,7 +116,7 @@
     return new Promise(function (res) {
       var dl = $("dPin"), tries = 0;
       $("pT").textContent = "Mã PIN của " + (u.ten || u.ma);
-      $("pS").textContent = (ROLE[u.vt] || "") + " · " + u.ma + " · " + (d.kv || "").replace(/^Kho DVTM\s*/i, "").replace(/\s*-\s*Hồ Chí Minh$/i, "") + " · ngày " + dm(d.ngay);
+      $("pS").textContent = roleName(u) + " · " + u.ma + " · " + (d.kv || "").replace(/^Kho DVTM\s*/i, "").replace(/\s*-\s*Hồ Chí Minh$/i, "") + " · ngày " + dm(d.ngay);
       $("pE").textContent = msg || ""; $("iPin").value = "";
       $("pOk").onclick = function () {
         var pin = $("iPin").value; if (normPin(pin).length < 6) { $("pE").textContent = "Mã PIN có 8 ký tự, ví dụ AB12-CD34."; return; }
@@ -140,7 +141,7 @@
       var draw = function () {
         var q = nz($("pickQ").value.trim());
         var xs = ents.filter(function (x) { return !q || nz(x.ma + " " + x.ten).indexOf(q) >= 0; });
-        $("pickL").innerHTML = xs.map(function (x, i) { return '<button data-pk="' + ents.indexOf(x) + '"><span>' + esc(x.ten || x.ma) + (x.ten ? '<br><small style="color:var(--muted)">' + esc(x.ma) + "</small>" : "") + "</span><span>" + (x.vt === "tdv" ? "Trưởng đơn vị · " + x.n + " CNKD" : x.n + " khách") + "</span></button>"; }).join("") || '<div class="empty">Không thấy tên này trong file.</div>';
+        $("pickL").innerHTML = xs.map(function (x, i) { return '<button data-pk="' + ents.indexOf(x) + '"><span>' + esc(x.ten || x.ma) + (x.ten ? '<br><small style="color:var(--muted)">' + esc(x.ma) + "</small>" : "") + "</span><span>" + (x.vt === "tdv" ? roleName(x) + " · " + x.n + " CNKD" : x.n + " khách") + "</span></button>"; }).join("") || '<div class="empty">Không thấy tên này trong file.</div>';
       };
       $("pickQ").oninput = draw; draw();
       $("pickL").onclick = function (e) { var b = e.target.closest("[data-pk]"); if (b) res(ents[+b.getAttribute("data-pk")]); };
@@ -179,13 +180,16 @@
     }
     var k = t - C; return R.post[s][k <= 3 ? 0 : k <= 5 ? 1 : 2];
   }
+  /* lịch sử từng tháng trước: ngày trả thật và so với ngày chặn của tháng đó */
   function histTxt(M, code) {
     if (!code) return ""; var hl = M.hl || [];
     return String(code).split(";").map(function (x, j) {
-      var lab = hl[j] || ""; if (!x) return lab + ": không có";
-      var p = x.split(","), st = +p[0], off = p.length > 1 ? +p[1] : null;
-      return lab + ": " + (st === 2 ? "chưa trả" : st === 1 ? "trễ " + off + " ngày" : off == null ? "đúng hạn" : off === 0 ? "đúng ngày chặn" : "trước chặn " + (-off) + " ngày");
-    }).join("; ");
+      var lab = String(hl[j] || "").replace(/\/\d{4}$/, ""); if (!x) return lab + " không có";
+      var p = x.split(","), st = +p[0], off = p.length > 1 ? +p[1] : null, pd = p.length > 2 ? ds(+p[2]) : "";
+      if (st === 2) return lab + " chưa trả";
+      var rel = st === 1 ? "trễ " + off + " ngày" : off == null ? "đúng hạn" : off === 0 ? "đúng ngày chặn" : "trước chặn " + (-off) + " ngày";
+      return lab + (pd ? " trả " + pd + " (" + rel + ")" : ": " + rel);
+    }).join(" · ");
   }
   var STOP = /cắt hủy|lỗi dịch vụ|từ chối/i;
   /* danh sách 1 ngày: cùng quy tắc với công cụ máy tính */
@@ -353,10 +357,10 @@
       var hi = D.list.filter(function (it) { return it.rr >= 70; }).length;
       return '<button data-cn="' + i + '"><span>' + esc(c.ten || c.cn) + '<br><small style="color:var(--muted)">Đã trả ' + (c.c.length ? Math.round(p / c.c.length * 100) : 0) + "%</small></span><span><b>" + D.list.length + "</b> khách" + (hi ? '<br><small style="color:var(--bad)">' + hi + " ưu tiên cao</small>" : "") + "</span></button>";
     });
-    $("title").textContent = dvName(l.cn);
-    $("sub").textContent = wd(T) + " " + ds(T) + " · " + l.cns.length + " CNKD · " + fmt(tg) + " khách cần liên hệ hôm nay";
+    $("title").textContent = l.ten || dvName(l.cn);
+    $("sub").textContent = (l.rl ? l.rl + " · " : "") + dvName(l.cn) + " · " + l.cns.length + " CNKD";
     $("main").innerHTML = '<div class="ov"><div class="kp"><b>' + fmt(tt) + '</b><span>Thuê bao</span></div><div class="kp"><b>' + (tt ? Math.round(tp / tt * 100) : 0) + '%</b><span>Đã trả</span></div><div class="kp"><b>' + fmt(tt - tp) + '</b><span>Còn nợ</span></div></div>' +
-      '<div class="days"><h3>Hôm nay của từng CNKD (chỉ xem)</h3>' + rowsH.join("") + "</div>" +
+      '<div class="days"><h3>' + wd(T) + " " + ds(T) + ": " + fmt(tg) + " khách cần liên hệ (chỉ xem)</h3>" + rowsH.join("") + "</div>" +
       '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". Trưởng đơn vị không thấy kết quả TVV ghi, nên danh sách là theo lịch.</div>";
     document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); dvTab = "hn"; mPrev = null; render(); window.scrollTo(0, 0); }; });
   }
@@ -372,7 +376,7 @@
     }
     if (u.vt === "tdv") {
       var id = "mdv:" + u.ma + "|" + d.ym, old = st.lists[id];
-      st.lists[id] = { kind: "mdv", ma: u.ma, cn: o.dv, kv: o.kv || d.kv, ngay: d.ngay, ym: d.ym, thang: d.thang, meta: metaOf(d), cns: o.cns || [], paid: old ? old.paid : {}, upd: old && old.upd, res: {}, items: [], opened: Date.now() };
+      st.lists[id] = { kind: "mdv", ma: u.ma, ten: u.ten || "", rl: roleName(u), cn: o.dv, kv: o.kv || d.kv, ngay: d.ngay, ym: d.ym, thang: d.thang, meta: metaOf(d), cns: o.cns || [], paid: old ? old.paid : {}, upd: old && old.upd, res: {}, items: [], opened: Date.now() };
       return id;
     }
     var id2 = "m:" + o.cn + "|" + d.ym, old2 = st.lists[id2];
@@ -445,8 +449,8 @@
       $("dvBack").onclick = function () { dvSel = null; render(); window.scrollTo(0, 0); };
       return;
     }
-    $("title").textContent = dvName(l.cn);
-    $("sub").textContent = "Ngày " + dm(l.ngay) + " · " + l.cns.length + " CNKD · " + tg + " khách";
+    $("title").textContent = l.ten || dvName(l.cn);
+    $("sub").textContent = (l.rl ? l.rl + " · " : "") + dvName(l.cn) + " · ngày " + dm(l.ngay) + " · " + tg + " khách";
     $("main").innerHTML = '<div class="days"><h3>Danh sách hôm nay của các CNKD (chỉ xem)</h3>' + l.cns.map(function (c, i) {
       var hi = c.items.filter(function (it) { return it.rr >= 70; }).length;
       return '<button data-cn="' + i + '"><span>' + esc(c.ten || c.cn) + '<br><small style="color:var(--muted)">' + esc(c.cn) + "</small></span><span><b>" + c.items.length + "</b> khách" + (hi ? '<br><small style="color:var(--bad)">' + hi + " ưu tiên cao</small>" : "") + "</span></button>";
@@ -460,11 +464,11 @@
     if (it.quen) more.push("Thường trả ngày <b>" + esc(it.quen) + "</b>");
     more.push(esc(it.nhom) + (it.rr != null ? " · khả năng trả chậm " + it.rr + "%" : ""));
     if (it.hd) more.push('Mã HĐ <button class="lk" data-cp="' + esc(it.hd) + '">' + esc(it.hd) + "</button> (bấm để chép)");
-    if (it.ls) more.push(esc(it.ls));
     return '<div class="card' + (r ? " done" : "") + (lv && !r ? " lv-" + lv : "") + '" data-i="' + i + '">' +
       '<div class="top"><span class="num">' + k + '</span><span class="tbx">' + esc(it.tb) + '</span><button class="cpb" data-cp="' + esc(it.tb) + '">' + ic("copy") + " Chép</button></div>" +
       '<div class="ly">' + esc(it.ly) + "</div>" +
       '<div class="meta"><b>' + fmt(it.cuoc) + " đ</b> · chặn <b>" + esc(it.chan) + "</b>" + (lv && !r ? ' <span class="tag ' + lv + '">' + (lv === "h" ? "Ưu tiên cao" : "Ưu tiên vừa") + "</span>" : "") + "</div>" +
+      (it.ls ? '<div class="hist">' + esc(it.ls) + "</div>" : "") +
       (it.tt && !/bình thường/i.test(it.tt) ? '<div class="ttb">' + ic("alert") + " " + esc(it.tt) + "</div>" : "") +
       '<button class="more" data-more>Xem thêm</button><div class="dt" hidden>' + more.join("<br>") + "</div>" +
       (r ? '<div class="res"><span>' + ic("check") + " " + esc(KQ[r.kq]) + (r.hen ? " " + dm(r.hen) : "") + (r.lydo ? ": " + esc(r.lydo) : "") + (r.note ? " · " + esc(r.note) : "") + '</span><button data-undo="' + i + '">Sửa</button></div>'
@@ -487,7 +491,7 @@
     var h = '<button class="mi" data-open>' + ic("folder") + '<span>Mở file<small>File cả tháng, hoặc file cập nhật đã trả do điều hành gửi</small></span></button>';
     if (ids.length > 1) h += '<div class="mh">Danh sách trên máy</div>' + ids.map(function (id) {
       var l = st.lists[id], lab = l.kind === "m" || l.kind === "mdv" ? "cả tháng " + (l.thang || "") : "ngày " + dm(l.ngay);
-      var nm = l.kind === "dv" || l.kind === "mdv" ? dvName(l.cn) : (l.ten || l.cn);
+      var nm = l.kind === "dv" || l.kind === "mdv" ? (l.ten ? l.ten + " · " : "") + dvName(l.cn) : (l.ten || l.cn);
       return '<button class="mi' + (id === st.active ? " cur" : "") + '" data-day="' + esc(id) + '">' + ic(id === st.active ? "cur" : "file") + "<span>" + esc(nm) + "<small>" + esc(lab) + (id === st.active ? " · đang mở" : "") + "</small></span></button>";
     }).join("");
     h += '<div class="mh">Khác</div><button class="mi" data-help>' + ic("help") + '<span>Hướng dẫn sử dụng</span></button>';
