@@ -30,7 +30,7 @@
       localStorage.setItem(KEY, JSON.stringify(Object.assign({}, st, { lists: lists })));
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
-  var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>"};
+  var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>"};
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -148,6 +148,17 @@
       $("pickNo").onclick = function () { res(null); };
     });
   }
+  /* hết tháng 7 ngày: xoá số điện thoại khách khỏi máy, giữ kết quả đã ghi */
+  function purgePhones() {
+    var T = todayN(), ch = false;
+    Object.keys(st.lists).forEach(function (id) {
+      var l = st.lists[id]; if (!l.meta || l.noSdt || T <= l.meta.last + 7) return;
+      (l.c || []).forEach(function (c) { if (c.length > 13) c.length = 13; });
+      (l.cns || []).forEach(function (x) { (x.c || []).forEach(function (c) { if (c.length > 13) c.length = 13; }); });
+      l.noSdt = 1; if (ZC) { ZC.delete(l.c || {}); ZC.delete(l.cns || {}); } ch = true;
+    });
+    if (ch) save();
+  }
   function prune() { // giữ 10 danh sách gần nhất
     var ids = Object.keys(st.lists).sort(function (a, b) { return st.lists[b].ngay.localeCompare(st.lists[a].ngay) || st.lists[b].opened - st.lists[a].opened; });
     ids.slice(10).forEach(function (id) { delete st.lists[id]; });
@@ -236,7 +247,7 @@
   function money(v) { return v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",") + " tr đ" : fmt(v) + " đ"; }
   function adapt(l, it) {
     var M = l.meta, c = it.c;
-    return { k: it.k, tb: c[0] || c[1], hd: c[0] ? c[1] : "", how: it.how, ly: it.ly, rr: it.rr, chan: ds(c[3]), chanN: c[3], quen: ds(c[5]), cuoc: c[2], nhom: M.segName[M.seg[c[4]]] || "", ls: histTxt(M, c[12]), tt: c[11] };
+    return { k: it.k, tb: c[0] || c[1], hd: c[0] ? c[1] : "", how: it.how, ly: it.ly, rr: it.rr, chan: ds(c[3]), chanN: c[3], quen: ds(c[5]), cuoc: c[2], nhom: M.segName[M.seg[c[4]]] || "", ls: histTxt(M, c[12]), tt: c[11], sdt: c[13] || "" };
   }
   function nextTouch(l, c, T) {
     var M = l.meta, s = M.seg[c[4]], C = c[3], ts = [c[9], c[6], c[7]];
@@ -253,7 +264,7 @@
       var k = kOf(c), p = paidOf(l, c, k) || (useRes && selfPaid((l.res || {})[k])), g = seg[M.seg[c[4]]];
       g.n++; if (p) pd++; else { g.u++; owe += c[2]; }
     });
-    var h = '<div class="qwrap">' + ic("search") + '<input id="qIn" class="qin" placeholder="Tìm số thuê bao hoặc mã HĐ" value="' + esc(qText) + '"><div id="qOut"></div></div>';
+    var h = '<div class="qwrap">' + ic("search") + '<input id="qIn" class="qin" placeholder="Tìm số thuê bao, mã HĐ hoặc số điện thoại" value="' + esc(qText) + '"><div id="qOut"></div></div>';
     h += '<div class="ov"><div class="kp"><b>' + fmt(tot) + '</b><span>Thuê bao</span></div><div class="kp"><b>' + (tot ? Math.round(pd / tot * 100) : 0) + '%</b><span>Đã trả (' + fmt(pd) + ')</span></div><div class="kp"><b>' + fmt(tot - pd) + '</b><span>Còn nợ</span><small>' + money(owe) + "</small></div></div>";
     h += '<div class="days"><h3>Nhóm khách</h3><table class="tq"><tr><th>Nhóm</th><th>Thuê bao</th><th>Còn nợ</th></tr>' + M.seg.filter(function (s) { return seg[s].n; }).map(function (s) {
       return "<tr><td>" + esc(M.segName[s]) + "</td><td>" + fmt(seg[s].n) + "</td><td>" + fmt(seg[s].u) + "</td></tr>"; }).join("") + "</table></div>";
@@ -269,12 +280,13 @@
   }
   function searchHtml(l, rows, T, useRes) {
     var q = qText.trim().toLowerCase().replace(/\s+/g, ""); if (q.length < 3) return '<div class="meta">Gõ ít nhất 3 ký tự.</div>';
-    var M = l.meta, hit = rows.filter(function (c) { return (String(c[0]) + " " + String(c[1]).replace(/[,\s]/g, "")).toLowerCase().indexOf(q) >= 0; });
+    var M = l.meta, hit = rows.filter(function (c) { return (String(c[0]) + " " + String(c[1]).replace(/[,\s]/g, "") + " " + String(c[13] || "")).toLowerCase().indexOf(q) >= 0; });
     if (!hit.length) return '<div class="meta">Không thấy thuê bao này trong danh sách của bạn.</div>';
     return hit.slice(0, 30).map(function (c) {
       var k = kOf(c), A = useRes ? (l.res || {})[k] : null, p = paidOf(l, c, k) || selfPaid(A), nt = p ? -1 : nextTouch(l, c, T), last = A && A.length ? A[A.length - 1] : null;
       return '<div class="card' + (p ? " done" : "") + '"><div class="top"><span class="num">' + esc(M.segName[M.seg[c[4]]] || "") + '</span><span class="rr">' + (p ? "Đã trả" : "Còn nợ") + "</span></div>" +
         '<div class="tb">' + esc(c[0] || c[1]) + "</div>" + '<div class="meta">Mã HĐ <b>' + esc(c[1]) + "</b> · Cước <b>" + fmt(c[2]) + " đ</b> · Chặn <b>" + ds(c[3]) + "</b>" + (c[5] >= 0 ? " · Hay trả <b>" + ds(c[5]) + "</b>" : "") + "</div>" +
+        (!p && c[13] ? phoneHtml({ sdt: c[13] }, !useRes) : "") +
         (!p ? '<div class="meta">Lần liên hệ tới theo lịch: <b>' + (nt >= 0 ? wd(nt) + " " + ds(nt) : "không còn") + "</b></div>" : "") +
         (c[12] ? '<div class="ls">' + esc(histTxt(M, c[12])) + "</div>" : "") +
         (last ? '<div class="ls">Đã ghi ' + esc(ds(last.d)) + ": " + esc(KQ[last.kq]) + (last.hen ? " " + dm(last.hen) : "") + (last.lydo ? ", " + esc(last.lydo) : "") + "</div>" : "") +
@@ -321,7 +333,7 @@
   var doneOpen = false;
   function listHtml(pend, dn, K, total, wait, nextTxt) {
     var h = "";
-    if (pend.length && !dn.length) h += '<div class="hello">Làm lần lượt từ trên xuống: chép số thuê bao, liên hệ khách, rồi bấm kết quả. Khách đã xong tự chuyển xuống cuối danh sách.</div>';
+    if (pend.length && !dn.length) h += '<div class="hello">Làm lần lượt từ trên xuống: bấm Gọi (hoặc chép số thuê bao), liên hệ khách, rồi bấm kết quả. Khách đã xong tự chuyển xuống cuối danh sách.</div>';
     h += pend.map(function (x, k) { return (k === K && pend.length > K ? '<div class="sep">Trên đây là ' + K + " khách cần liên hệ trước nhất</div>" : "") + cardHtml(x.it, x.i, k + 1, null); }).join("");
     if (!pend.length) {
       var nx = nextTxt ? nextTxt() : "";
@@ -458,6 +470,13 @@
     document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); render(); window.scrollTo(0, 0); }; });
   }
   /* thẻ khách: số thuê bao + nút Chép, lý do, tiền, ngày chặn; phần còn lại ẩn trong "Xem thêm" */
+  function mask(p) { p = String(p || ""); return p.length > 6 ? p.slice(0, 3) + "****" + p.slice(-3) : p; }
+  function phoneHtml(it, ro) {
+    if (!it.sdt) return "";
+    var ps = String(it.sdt).split(";");
+    if (ro) return '<div class="meta" style="margin-top:4px">' + ic("phone") + " " + ps.map(mask).join(", ") + "</div>";
+    return '<div class="calls">' + ps.map(function (p) { return '<a class="callb" href="tel:' + esc(p) + '">' + ic("phone") + "<span>Gọi " + esc(mask(p)) + "</span></a>"; }).join("") + "</div>";
+  }
   function cardHtml(it, i, k, r, ro) {
     var lv = it.rr >= 70 ? "h" : it.rr >= 40 ? "m" : "";
     var more = [];
@@ -469,6 +488,7 @@
       '<div class="ly">' + esc(it.ly) + "</div>" +
       '<div class="meta"><b>' + fmt(it.cuoc) + " đ</b> · chặn <b>" + esc(it.chan) + "</b>" + (lv && !r ? ' <span class="tag ' + lv + '">' + (lv === "h" ? "Ưu tiên cao" : "Ưu tiên vừa") + "</span>" : "") + "</div>" +
       (it.ls ? '<div class="hist">' + esc(it.ls) + "</div>" : "") +
+      (r ? "" : phoneHtml(it, ro)) +
       (it.tt && !/bình thường/i.test(it.tt) ? '<div class="ttb">' + ic("alert") + " " + esc(it.tt) + "</div>" : "") +
       '<button class="more" data-more>Xem thêm</button><div class="dt" hidden>' + more.join("<br>") + "</div>" +
       (r ? '<div class="res"><span>' + ic("check") + " " + esc(KQ[r.kq]) + (r.hen ? " " + dm(r.hen) : "") + (r.lydo ? ": " + esc(r.lydo) : "") + (r.note ? " · " + esc(r.note) : "") + '</span><button data-undo="' + i + '">Sửa</button></div>'
@@ -599,5 +619,6 @@
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(function () {});
   window.addEventListener("resize", function () { document.documentElement.style.setProperty("--hh", $("hd").offsetHeight + "px"); });
+  purgePhones();
   render();
 })();
