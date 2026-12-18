@@ -30,7 +30,8 @@
       localStorage.setItem(KEY, JSON.stringify(Object.assign({}, st, { lists: lists })));
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
-  var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>"};
+  var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
+  var APPV = "goi-ftth-14";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -428,17 +429,18 @@
     if (mode === "view") badge(0);
   }
   function badge(n) { var b = $("nLh"); b.hidden = !n; b.textContent = n > 99 ? "99+" : n; }
-  function render() { render0(); avatar(); var g = $("pg"); g.parentNode.style.display = (g.style.width === "0" || g.style.width === "0px" || !g.style.width) && !/còn/.test($("sub").textContent) ? "none" : ""; }
+  function render() { var lg = !L() && !help; $("sum").style.display = lg ? "none" : ""; document.body.classList.toggle("lg", lg); render0(); if (lg) $("nav").style.display = "none"; avatar(); var g = $("pg"); g.parentNode.style.display = (g.style.width === "0" || g.style.width === "0px" || !g.style.width) && !/còn/.test($("sub").textContent) ? "none" : ""; }
   function avatar() {
-    var w = String($("title").textContent || "").trim().split(/\s+/).filter(Boolean), l = L(), t = "";
-    if (l && w.length) t = (w.length > 1 ? w[w.length - 2][0] + w[w.length - 1][0] : w[0].slice(0, 2)).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "D");
-    $("av").innerHTML = t ? esc(t.toUpperCase()) : ic("user"); 
+    var t = st.me ? initials(st.myName || st.me) : "";
+    $("av").innerHTML = t ? esc(t) : ic("user"); $("av").setAttribute("aria-label", st.me ? "Tài khoản" : "Đăng nhập");
   }
   function render0() {
     var l = L();
     if (help || !l) {
-      bar("view"); badge(0); $("title").textContent = "Danh sách khách cần liên hệ"; $("sub").textContent = l ? "Hướng dẫn sử dụng" : "Chưa có danh sách"; $("pg").style.width = "0";
-      $("main").innerHTML = startHtml(!!l);
+      bar("view"); badge(0); $("pg").style.width = "0";
+      if (!l && !help) { $("title").textContent = "Đăng nhập"; $("sub").textContent = st.me ? "Xin chào " + (st.myName || st.me) + ", hãy mở file danh sách" : "Chưa đăng nhập"; $("main").innerHTML = loginHtml(); return; }
+      $("title").textContent = "Hướng dẫn sử dụng"; $("sub").textContent = l ? "Cách dùng app" : "Chưa đăng nhập";
+      $("main").innerHTML = startHtml(true);
       if ($("hBack")) $("hBack").onclick = function () { help = false; render(); window.scrollTo(0, 0); };
       return;
     }
@@ -504,6 +506,12 @@
         : ro ? "" : '<div class="acts"><button class="b-hen" data-k="hen">' + ic("cal") + 'Hẹn trả</button><button class="b-tra" data-k="tra">' + ic("okc") + 'Đã trả</button><button class="b-kn" data-k="kn">' + ic("phoneoff") + 'Không nghe</button><button class="b-khac" data-k="khac">' + ic("msg") + "Khác</button></div>") +
       "</div>";
   }
+  function loginHtml() {
+    return '<div class="login"><div class="lgico">' + ic("lock") + '</div><h2>Gọi KH</h2><div class="meta">Thu cước FTTH · danh sách khách cần liên hệ</div>' +
+      '<ol class="steps"><li><span>Lưu file <b>…_Thang…xlsx</b> điều hành gửi qua Zalo vào máy.</span></li><li><span>Bấm <b>Đăng nhập bằng file</b>, chọn file đó.</span></li><li><span>Chọn tên của bạn và nhập <b>mã PIN</b> (8 ký tự).</span></li></ol>' +
+      '<button class="big" data-open>Đăng nhập bằng file</button><button class="ghost" data-help style="margin:12px auto 0;display:flex">' + ic("help") + " Hướng dẫn chi tiết</button>" +
+      '<div class="meta" style="margin-top:14px;text-align:center">Dữ liệu chỉ lưu trên điện thoại này. Đăng xuất ở mục Thêm hoặc bấm vào ảnh đại diện.</div></div>';
+  }
   function startHtml(back) {
     return (back ? '<button class="ghost" id="hBack" style="margin-top:8px">' + ic("back") + " Quay lại danh sách</button>" : "") +
       '<div class="start"><h2>Cách dùng</h2><div class="meta">Đầu tháng điều hành gửi bạn <b>1 file cả tháng</b> qua Zalo. Mở 1 lần, mỗi ngày app tự cho biết cần liên hệ khách nào.</div>' +
@@ -517,14 +525,16 @@
   /* menu Thêm: mở file, các danh sách trên máy, đổi người dùng, hướng dẫn */
   function menuHtml() {
     var ids = Object.keys(st.lists).sort(function (a, b) { return st.lists[b].ngay.localeCompare(st.lists[a].ngay); });
-    var h = '<button class="mi" data-open>' + ic("folder") + '<span>Mở file<small>File cả tháng, hoặc file cập nhật đã trả do điều hành gửi</small></span></button>';
+    var h = st.me ? '<button class="mi acc" data-acc>' + '<span class="av2">' + esc(initials(st.myName || st.me)) + '</span><span>' + esc(st.myName || st.me) + "<small>" + esc(st.role === "tdv" ? (st.rl || "Trưởng đơn vị") : "TVV") + " · " + esc(st.me) + "</small></span>" + ic("right", "chev") + "</button>" : "";
+    h += '<button class="mi" data-open>' + ic("folder") + '<span>Mở file<small>File cả tháng, hoặc file cập nhật đã trả do điều hành gửi</small></span></button>';
     if (ids.length > 1) h += '<div class="mh">Danh sách trên máy</div>' + ids.map(function (id) {
       var l = st.lists[id], lab = l.kind === "m" || l.kind === "mdv" ? "cả tháng " + (l.thang || "") : "ngày " + dm(l.ngay);
       var nm = l.kind === "dv" || l.kind === "mdv" ? (l.ten ? l.ten + " · " : "") + dvName(l.cn) : (l.ten || l.cn);
       return '<button class="mi' + (id === st.active ? " cur" : "") + '" data-day="' + esc(id) + '">' + ic(id === st.active ? "cur" : "file") + "<span>" + esc(nm) + "<small>" + esc(lab) + (id === st.active ? " · đang mở" : "") + "</small></span></button>";
     }).join("");
     h += '<div class="mh">Khác</div><button class="mi" data-help>' + ic("help") + '<span>Hướng dẫn sử dụng</span></button>';
-    if (st.me) h += '<button class="mi" id="chgMe">' + ic("user") + '<span>Đổi người dùng<small>Đang dùng: ' + esc(st.myName || st.me) + (st.myName ? " (" + esc(st.me) + ")" : "") + (st.pin ? " · đã lưu mã PIN" : "") + "</small></span></button>";
+    h += '<button class="mi" data-about>' + ic("info") + '<span>Thông tin ứng dụng<small>Phiên bản ' + APPV + "</small></span></button>";
+    if (st.me) h += '<button class="mi out" data-logout>' + ic("logout") + "<span>Đăng xuất</span></button>";
     return h;
   }
   $("bMore").onclick = function () { $("menuBody").innerHTML = menuHtml(); $("dMenu").showModal(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); };
@@ -534,13 +544,77 @@
     var b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-open")) { $("dMenu").close(); $("file").click(); return; }
     if (b.hasAttribute("data-help")) { $("dMenu").close(); help = true; render(); window.scrollTo(0, 0); return; }
-    if (b.id === "chgMe") { if (confirm("Đổi người dùng? App quên tên và mã PIN của " + st.me + ", lần mở file tới sẽ hỏi lại.")) { delete st.me; delete st.pin; delete st.role; delete st.myName; save(); $("dMenu").close(); render(); } return; }
+    if (b.hasAttribute("data-acc")) { $("dMenu").close(); openAcc(); return; }
+    if (b.hasAttribute("data-about")) { $("dMenu").close(); about(); return; }
+    if (b.hasAttribute("data-logout")) { $("dMenu").close(); askLogout(); return; }
     var d = b.getAttribute("data-day"); if (d) { st.active = d; save(); tab = "lh"; help = false; dvSel = null; mPrev = null; $("dMenu").close(); render(); window.scrollTo(0, 0); }
   });
+
+  /* ---------- tài khoản, đăng xuất, thông tin ứng dụng ---------- */
+  function initials(name) {
+    var w = String(name || "").trim().split(/[\s_]+/).filter(Boolean); if (!w.length) return "";
+    var t = w.length > 1 && !/_/.test(name) ? w[w.length - 2][0] + w[w.length - 1][0] : w[0].slice(0, 2);
+    return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "D").toUpperCase();
+  }
+  function unsent() {
+    var n = 0, since = st.sentAt || ""; if (!st.dirty) return 0;
+    Object.keys(st.lists).forEach(function (id) {
+      var l = st.lists[id]; if (!l.res || l.kind === "dv" || l.kind === "mdv") return;
+      Object.keys(l.res).forEach(function (k) { var r = l.res[k]; (Array.isArray(r) ? r : [r]).forEach(function (x) { if (x && x.t && x.t >= since) n++; }); });
+    });
+    return n;
+  }
+  function openAcc() {
+    var l = L(), ro = st.role === "tdv", lists = Object.keys(st.lists).length, n = unsent();
+    var unit = l ? (l.kind === "dv" || l.kind === "mdv" ? dvName(l.cn) : (l.kv || "")).replace(/^Kho DVTM\s*/i, "").replace(/\s*-\s*Hồ Chí Minh$/i, "") : "";
+    var rows = [["Mã người dùng", st.me], ["Vai trò", ro ? (st.rl || "Trưởng đơn vị") : "TVV (tư vấn viên)"]];
+    if (unit) rows.push([ro ? "Đơn vị" : "Khu vực", unit]);
+    if (l) rows.push(["Danh sách đang mở", l.kind === "m" || l.kind === "mdv" ? "Cả tháng " + (l.thang || "") : "Ngày " + dm(l.ngay)]);
+    rows.push(["Số liệu đến ngày", l ? dm(l.upd || l.ngay) : "Chưa có"]);
+    if (!ro) rows.push(["Kết quả chưa gửi", n ? n + " khách" : "Không có"]);
+    rows.push(["Mã PIN", st.pin ? "Đã lưu trên máy này" : "Chưa lưu"]);
+    $("accBody").innerHTML = '<div class="acchd"><span class="av3">' + esc(initials(st.myName || st.me)) + '</span><b>' + esc(st.myName || st.me) + "</b><small>" + esc(ro ? (st.rl || "Trưởng đơn vị") : "Tư vấn viên") + "</small></div>" +
+      '<div class="kv">' + rows.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("") + "</div>" +
+      (!ro ? '<button class="mi" data-asend>' + ic("send") + "<span>Gửi kết quả<small>" + (n ? "Còn " + n + " kết quả chưa gửi" : "Đã gửi hết") + "</small></span></button>" : "") +
+      '<button class="mi" data-ahelp>' + ic("help") + "<span>Hướng dẫn sử dụng</span></button>" +
+      '<button class="mi out" data-alogout>' + ic("logout") + "<span>Đăng xuất<small>Xoá tên, mã PIN và " + lists + " danh sách khỏi máy này</small></span></button>";
+    $("dAcc").showModal();
+  }
+  $("av").onclick = function () { if (st.me) openAcc(); else $("file").click(); };
+  $("aNo").onclick = function () { $("dAcc").close(); };
+  $("dAcc").addEventListener("click", function (e) {
+    if (e.target === $("dAcc")) { $("dAcc").close(); return; }
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-asend")) { $("dAcc").close(); $("bSend").onclick(); return; }
+    if (b.hasAttribute("data-ahelp")) { $("dAcc").close(); help = true; render(); window.scrollTo(0, 0); return; }
+    if (b.hasAttribute("data-alogout")) { $("dAcc").close(); askLogout(); }
+  });
+  function ask(title, text, btns) { // hộp hỏi của app (không dùng hộp thoại của trình duyệt)
+    $("cT").textContent = title; $("cS").innerHTML = text;
+    $("cBtns").innerHTML = btns.map(function (b, i) { return '<button class="' + (b.cls || "no") + '" data-ci="' + i + '">' + esc(b.t) + "</button>"; }).join("");
+    $("cBtns").onclick = function (e) { var x = e.target.closest("[data-ci]"); if (!x) return; $("dAsk").close(); var f = btns[+x.getAttribute("data-ci")].f; if (f) f(); };
+    $("dAsk").showModal();
+  }
+  function askLogout() {
+    var n = st.role === "tdv" ? 0 : unsent(), who = esc(st.myName || st.me || "");
+    var text = "Đăng xuất <b>" + who + "</b> khỏi máy này? App sẽ xoá tên, mã PIN và các danh sách khách trên máy. Muốn dùng lại: mở file danh sách và nhập mã PIN.";
+    if (n) text += '<div class="warn">' + ic("alert") + "<span>Còn <b>" + n + "</b> kết quả chưa gửi. Đăng xuất bây giờ sẽ mất các kết quả này.</span></div>";
+    ask("Đăng xuất", text, n ? [{ t: "Gửi kết quả trước", cls: "ok", f: function () { sendThen = askLogout; $("bSend").onclick(); } }, { t: "Vẫn đăng xuất", cls: "danger", f: logout }, { t: "Huỷ" }]
+      : [{ t: "Đăng xuất", cls: "danger", f: logout }, { t: "Huỷ" }]);
+  }
+  function logout() {
+    st = { lists: {}, active: null }; save();
+    tab = "lh"; help = false; dvSel = null; mPrev = null; qText = "";
+    render(); window.scrollTo(0, 0); toast("Đã đăng xuất");
+  }
+  function about() {
+    ask("Thông tin ứng dụng", "<b>Gọi KH · Thu cước FTTH</b><br>Phiên bản " + APPV + "<br><br>Danh sách khách chỉ lưu trên điện thoại này, được khoá bằng mã PIN của từng người. App chạy được cả khi không có mạng. Có lỗi hoặc cần hỗ trợ: liên hệ điều hành khu vực.", [{ t: "Đóng", cls: "ok" }]);
+  }
 
   $("main").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-open")) { $("file").click(); return; }
+    if (b.hasAttribute("data-help")) { help = true; render(); window.scrollTo(0, 0); return; }
     if (b.hasAttribute("data-send")) { $("bSend").onclick(); return; }
     if (b.hasAttribute("data-more")) { var dt = b.nextElementSibling; dt.hidden = !dt.hidden; b.textContent = dt.hidden ? "Xem thêm" : "Ẩn bớt"; return; }
     var cp = b.getAttribute("data-cp");
@@ -565,7 +639,7 @@
   function now() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes()); }
   /* ghi kết quả, có nút Hoàn tác trong vài giây */
   function setRes(it, r) {
-    r.t = now(); var l = L(), prev;
+    r.t = now(); var l = L(), prev; st.dirty = (st.dirty || 0) + 1;
     if (l.kind === "m") { var T0 = todayN(); prev = (l.res[it.k] || []).slice(); r.d = T0; r.how = it.how; r.rr = it.rr; l.res[it.k] = prev.filter(function (x) { return x.d !== T0; }).concat([r]); }
     else { prev = l.res[it.tb]; l.res[it.tb] = r; }
     save(); render();
@@ -600,6 +674,7 @@
   $("dlg").addEventListener("click", function (e) { if (e.target === $("dlg")) $("dlg").close(); });
 
   /* ---------- gửi kết quả: tạo file Excel rồi chia sẻ qua Zalo ---------- */
+  var sendThen = null;
   $("bSend").onclick = function () {
     var l = L(); if (!l) { toast("Chưa có danh sách"); return; }
     if (l.kind === "dv" || l.kind === "mdv") { toast("Trưởng đơn vị chỉ xem, không gửi kết quả"); return; }
@@ -617,9 +692,10 @@
     var out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
     var name = "KetQua_" + l.cn + "_" + (l.kind === "m" ? ds(todayN()) : dm(l.ngay)).replace("/", "-") + ".xlsx";
     var file = new File([out], name, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    var sent = function () { st.dirty = 0; st.sentAt = now(); save(); if (sendThen) { var f = sendThen; sendThen = null; f(); } };
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: name }).catch(function (e) { if (e && e.name !== "AbortError") download(file); });
-    } else download(file);
+      navigator.share({ files: [file], title: name }).then(sent, function (e) { if (e && e.name !== "AbortError") { download(file); sent(); } else sendThen = null; });
+    } else { download(file); sent(); }
   };
   function download(file) {
     var a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click();

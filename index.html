@@ -20,6 +20,7 @@ button{font-family:inherit;cursor:pointer}
 svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 /* đầu trang đỏ + thẻ tóm tắt nổi */
 header{background:linear-gradient(135deg,#ff2d55 0%,#ee0033 50%,#c8002b 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 58px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+body.lg header{padding-bottom:22px}
 header::after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
 .hi{font-size:13px;opacity:.85;font-weight:500}
@@ -159,6 +160,36 @@ dialog#dPin input{width:100%;font:18px inherit;font-family:inherit;padding:13px 
 .toast{position:fixed;left:14px;right:14px;bottom:calc(var(--tabh) + 14px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:#202124;color:#fff;padding:13px 16px;border-radius:14px;font-size:14.5px;z-index:9;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .toast.on{opacity:1;transform:none;pointer-events:auto}
 .toast button{flex:none;border:0;background:none;color:#ff6b86;font:700 14.5px inherit;font-family:inherit;padding:2px 4px}
+.av{cursor:pointer}
+.mi.acc{padding:12px 2px 16px}
+.mi .av2{flex:none;width:46px;height:46px;border-radius:23px;background:linear-gradient(135deg,#ff4d6d,var(--red));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.mi svg.chev{margin-left:auto;background:none;padding:0;width:18px;height:18px}
+.mi.out,.mi.out svg.i{color:var(--red)}
+.mi.out svg.i{background:#fde8ec}
+.acchd{text-align:center;padding:6px 0 12px}
+.acchd .av3{width:72px;height:72px;border-radius:36px;margin:0 auto 10px;background:linear-gradient(135deg,#ff4d6d,var(--red));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;box-shadow:0 6px 16px rgba(238,0,51,.25)}
+.acchd b{display:block;font-size:19px}
+.acchd small{color:var(--muted);font-size:13.5px}
+.kv{background:var(--bg);border-radius:14px;padding:4px 14px;margin:6px 0 8px}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv div:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:600;text-align:right}
+dialog#dAsk{width:min(92vw,400px);margin:auto}
+dialog#dAsk .box{background:var(--card);border-radius:22px;padding:22px 20px}
+dialog#dAsk h3{margin:0 0 8px;font-size:18px}
+#cS{font-size:15px;line-height:1.5;color:#33363d}
+#cS .warn{display:flex;gap:10px;align-items:flex-start;background:#fff4e5;color:#8a4b00;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+#cS .warn svg.i{flex:none;width:18px;height:18px;margin-top:2px}
+#cBtns{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+#cBtns button{border:0;border-radius:12px;padding:13px;font:600 15.5px inherit;font-family:inherit;background:var(--gray);color:var(--ink)}
+#cBtns button.ok{background:var(--red);color:#fff}
+#cBtns button.danger{background:#fde8ec;color:var(--red)}
+.login{background:var(--card);border-radius:var(--r);padding:26px 20px 22px;margin-top:14px;box-shadow:var(--sh)}
+.login h2{text-align:center;margin:10px 0 2px;font-size:22px}
+.login>.meta{text-align:center}
+.lgico{width:64px;height:64px;border-radius:20px;margin:0 auto;background:linear-gradient(135deg,#ff4d6d,var(--red));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(238,0,51,.28)}
+.lgico svg.i{width:30px;height:30px;color:#fff;stroke-width:2}
 input[type=file]{display:none}
 </style>
 </head>
@@ -195,6 +226,13 @@ input[type=file]{display:none}
   <div id="menuBody"></div>
   <button class="cancel" id="mNo">Đóng</button>
 </div></dialog>
+
+<!-- tài khoản -->
+<dialog id="dAcc" class="sheet"><div class="sh">
+  <div id="accBody"></div>
+  <button class="cancel" id="aNo">Đóng</button>
+</div></dialog>
+<dialog id="dAsk"><div class="box"><h3 id="cT"></h3><div id="cS"></div><div id="cBtns"></div></div></dialog>
 
 <dialog id="dPin"><div class="box">
   <h3 id="pT">Nhập mã PIN</h3>
