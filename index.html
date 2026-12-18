@@ -69,6 +69,18 @@ input[type=file]{display:none}
 .days{margin-top:16px}
 .days h3{font-size:15px;margin:0 0 6px}
 .days button{display:flex;justify-content:space-between;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;margin:6px 0;font:500 14.5px inherit;font-family:inherit}
+.ov{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kp{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:4px;padding:10px 8px;text-align:center}
+.kp b{display:block;font-size:20px}.kp span{font-size:12.5px;color:var(--muted)}
+table.tq{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:4px;font-size:14px}
+table.tq th,table.tq td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right}
+table.tq th:first-child,table.tq td:first-child{text-align:left}
+table.tq th{background:var(--soft);font-size:13px}
+.qin{width:100%;font-size:17px;padding:11px;border:1px solid #c9b48a;border-radius:10px;box-sizing:border-box;margin-bottom:4px}
+.seg2{display:flex;gap:6px;margin:10px 0 2px}.seg2 button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:8px;font:600 14px inherit;font-family:inherit}
+.seg2 button.on{background:var(--acc);color:#fff;border-color:#7a1212}
+.warnb{background:#fff4e5;border:1px solid #f3c98b;color:#7a4b00;border-radius:4px;padding:9px 11px;margin-top:10px;font-size:14px}
+nav button{padding:8px 3px}
 </style>
 </head>
 <body>
@@ -82,6 +94,7 @@ input[type=file]{display:none}
   <button data-t="goi" class="on">Gọi <span id="nGoi"></span></button>
   <button data-t="nhac">Nhắc tin <span id="nNhac"></span></button>
   <button data-t="xong">Đã xong <span id="nXong"></span></button>
+  <button data-t="tq" id="tTq" style="display:none">Tổng quan</button>
 </nav>
 <main id="main"></main>
 <footer>
