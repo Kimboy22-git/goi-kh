@@ -80,7 +80,24 @@ table.tq th{background:var(--soft);font-size:13px}
 .seg2{display:flex;gap:6px;margin:10px 0 2px}.seg2 button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:8px;font:600 14px inherit;font-family:inherit}
 .seg2 button.on{background:var(--acc);color:#fff;border-color:#7a1212}
 .warnb{background:#fff4e5;border:1px solid #f3c98b;color:#7a4b00;border-radius:4px;padding:9px 11px;margin-top:10px;font-size:14px}
-nav button{padding:8px 3px}
+nav button{padding:9px 4px;text-transform:none;font-size:14.5px!important;white-space:nowrap}
+.cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:rgba(0,0,0,.08);font-size:12.5px;margin-left:3px}
+nav button.on .cnt{background:rgba(255,255,255,.25)}
+.card{padding:11px 12px;margin:8px 0;border-left-color:#c9b48a}
+.card.lv-h{border-left-color:var(--bad)}.card.lv-m{border-left-color:var(--warn)}
+.top{align-items:center}
+.num{min-width:22px;font-size:13px}
+button.tb{flex:1;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:700 16.5px ui-monospace,Menlo,monospace;word-break:break-all;margin:0}
+.rr{font-size:12px;background:#f1eee8;color:var(--muted)}.rr.h{background:var(--hi);color:var(--bad)}.rr.m{background:#fff4e5;color:var(--warn)}
+.ly{font-weight:600;margin:5px 0 1px;font-size:15px}
+.ttb{font-size:13px;color:var(--bad);font-weight:600;margin-top:2px}
+.dt{margin-top:4px;font-size:13px;color:var(--muted)}.dt summary{cursor:pointer;color:var(--muted)}.dt div{margin-top:3px}
+.lk{background:none;border:0;padding:0;color:var(--acc2);font:600 13px inherit;font-family:inherit;text-decoration:underline}
+.acts{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+.acts button{padding:10px 0;font-size:13px;white-space:nowrap}
+.sep{text-align:center;font-size:12.5px;color:var(--muted);margin:14px 0 4px;border-top:1px dashed var(--line);padding-top:8px}
+.kp small{display:block;font-size:12px;color:var(--muted)}
+.days button[disabled]{opacity:.55}
 </style>
 </head>
 <body>
@@ -91,9 +108,8 @@ nav button{padding:8px 3px}
   <div class="prog"><i id="pg"></i></div>
 </header>
 <nav id="nav" style="display:none">
-  <button data-t="goi" class="on">Gọi <span id="nGoi"></span></button>
-  <button data-t="nhac">Nhắc tin <span id="nNhac"></span></button>
-  <button data-t="xong">Đã xong <span id="nXong"></span></button>
+  <button data-t="lh" class="on">Cần liên hệ <span class="cnt" id="nLh"></span></button>
+  <button data-t="xong">Đã xong <span class="cnt" id="nXong"></span></button>
   <button data-t="tq" id="tTq" style="display:none">Tổng quan</button>
 </nav>
 <main id="main"></main>

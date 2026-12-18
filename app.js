@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var KEY = "goi-ftth:v1", st = load(), tab = "goi", curDlg = null, dvSel = null;
+  var KEY = "goi-ftth:v1", st = load(), tab = "lh", curDlg = null, dvSel = null;
   var KQ = { hen: "Hứa trả", tra: "Đã trả rồi", kn: "Không nghe máy", khac: "Khác" };
 
   /* danh sách cả tháng lớn (trưởng đơn vị xem cả khu vực) được nén khi lưu để vừa bộ nhớ của trình duyệt */
@@ -42,7 +42,7 @@
   $("file").onchange = function () {
     var fs = Array.prototype.slice.call($("file").files); $("file").value = "";
     var ok = 0, last = null;
-    function done() { if (ok) { st.active = last; prune(); save(); tab = "goi"; dvSel = null; mPrev = null; render(); window.scrollTo(0, 0); toast("Đã mở " + ok + " danh sách"); } else render(); }
+    function done() { if (ok) { st.active = last; prune(); save(); tab = "lh"; dvSel = null; mPrev = null; render(); window.scrollTo(0, 0); toast("Đã mở " + ok + " danh sách"); } else render(); }
     (function next() {
       if (!fs.length) return done();
       var f = fs.shift();
@@ -186,7 +186,7 @@
   var STOP = /cắt hủy|lỗi dịch vụ|từ chối/i;
   /* danh sách 1 ngày: cùng quy tắc với công cụ máy tính */
   function dayList(l, rows, day, useRes, catchup) {
-    var M = l.meta, out = { call: [], sms: [], wait: 0 }, win0 = catchup ? Math.max(day - 3, l.start || day) : day;
+    var M = l.meta, out = { list: [], wait: 0 }, win0 = catchup ? Math.max(day - 3, l.start || day) : day;
     rows.forEach(function (c, idx) {
       var k = kOf(c); if (paidOf(l, c, k)) return;
       var A = useRes ? (l.res || {})[k] : null, R = lastBefore(A, day);
@@ -199,31 +199,30 @@
       add(c[6], 3); add(c[7], 4);
       var how = "goi", ly = "", pri = 0, rr = null;
       if (pk) {
-        if (pk.z === 0) ly = "Chốt cuối tháng: chưa trả, đã qua ngày chặn";
-        else if (pk.z === 1) ly = "Đã qua ngày chặn 2 ngày, chưa trả";
-        else if (pk.z === 2) ly = s === "DH" ? "Sắp chặn (" + ds(C) + "), đã qua ngày trả quen, chưa trả" : "Mai là ngày chặn (" + ds(C) + "), chưa trả";
-        else if (pk.z === 3) ly = s === "MOI" ? "Khách mới: hướng dẫn cách trả, nhắc trước hạn" : s === "NO" ? "Tháng trước chưa trả: gọi sớm trước ngày chặn" : "Hay trả chậm: gọi sớm trước ngày chặn";
-        else { how = "nhac"; ly = s === "TT" ? "Sắp tới ngày trả quen (" + ds(quen) + "), nhắc trước" : "Đã qua ngày trả quen 2 ngày, chưa trả"; }
-        if (pk.t < day) ly += " · lịch ngày " + ds(pk.t);
+        if (pk.z === 0) ly = "Chốt cuối tháng, đã qua ngày chặn";
+        else if (pk.z === 1) ly = "Đã qua ngày chặn 2 ngày";
+        else if (pk.z === 2) ly = s === "DH" ? "Sắp chặn, đã qua ngày hay trả" : "Mai là ngày chặn";
+        else if (pk.z === 3) ly = s === "MOI" ? "Khách mới: hướng dẫn cách trả" : s === "NO" ? "Tháng trước chưa trả: liên hệ sớm" : "Hay trả chậm: liên hệ sớm";
+        else { how = "nhac"; ly = s === "TT" ? "Sắp tới ngày hay trả" : "Đã qua ngày hay trả 2 ngày"; }
+        if (pk.t < day) ly += " (lịch " + ds(pk.t) + ")";
       }
       if (R && R.kq === "hen" && R.hen) {
         var hn = dnIso(R.hen);
         if (hn >= day) {
           if (pk && !(pk.z === 2 && hn > C)) { out.wait++; pk = null; }
-          else if (pk) { ly = "Hẹn trả " + ds(hn) + " là sau ngày chặn, nhắc trả trước chặn"; how = "goi"; pri = 1; }
-        } else if (day > hn && day - hn <= 3 && hd <= hn) { pk = { t: day }; ly = "Lỡ hẹn trả ngày " + ds(hn) + ", vẫn chưa trả"; how = "goi"; pri = 1; rr = 92; }
+          else if (pk) { ly = "Hẹn " + ds(hn) + " là sau ngày chặn: nhắc trả trước chặn"; how = "goi"; pri = 1; }
+        } else if (day > hn && day - hn <= 3 && hd <= hn) { pk = { t: day }; ly = "Lỡ hẹn trả ngày " + ds(hn); how = "goi"; pri = 1; rr = 92; }
       } else if (R && R.kq === "kn") {
         var nw = nextWork(M, R.d);
-        if (!pk && day >= nw && day <= nw + 2 && day - C <= 3) { pk = { t: day }; ly = "Gọi lại: lần trước (" + ds(R.d) + ") không nghe máy"; how = "goi"; pri = 1; }
-        else if (pk) ly += " (lần trước không nghe máy)";
+        if (!pk && day >= nw && day <= nw + 2 && day - C <= 3) { pk = { t: day }; ly = "Gọi lại: " + ds(R.d) + " không nghe máy"; how = "goi"; pri = 1; }
+        else if (pk) ly += " · lần trước không nghe máy";
       }
       if (!pk) return;
-      (how === "goi" ? out.call : out.sms).push({ i: idx, c: c, k: k, how: how, ly: ly, pri: pri, rr: rr != null ? rr : riskOf(M, s, C, quen, Math.max(day, pk.t)) });
+      out.list.push({ i: idx, c: c, k: k, how: how, ly: ly, pri: pri, rr: rr != null ? rr : riskOf(M, s, C, quen, Math.max(day, pk.t)) });
     });
-    out.call.sort(function (a, b) { return b.pri - a.pri || b.rr - a.rr || b.c[2] - a.c[2]; });
-    var K = M.K || 30;
-    if (out.call.length > K) out.call.splice(K).forEach(function (it) { it.how = "nhac"; it.ly += " (vượt " + K + " cuộc gọi/ngày)"; out.sms.push(it); });
-    out.sms.sort(function (a, b) { return b.pri - a.pri || b.rr - a.rr || b.c[2] - a.c[2]; });
+    /* một danh sách duy nhất: hẹn/lỡ hẹn/gọi lại trước, rồi theo khả năng trả chậm, rồi theo số tiền */
+    out.list.sort(function (a, b) { return b.pri - a.pri || b.rr - a.rr || b.c[2] - a.c[2]; });
+    out.est = Math.round(out.list.reduce(function (t, it) { return t + it.rr; }, 0) / 100);
     return out;
   }
   function money(v) { return v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",") + " tr đ" : fmt(v) + " đ"; }
@@ -246,15 +245,16 @@
       var k = kOf(c), p = paidOf(l, c, k) || (useRes && selfPaid((l.res || {})[k])), g = seg[M.seg[c[4]]];
       g.n++; if (p) pd++; else { g.u++; owe += c[2]; }
     });
-    var h = '<div class="ov"><div class="kp"><b>' + fmt(tot) + '</b><span>Thuê bao</span></div><div class="kp"><b>' + fmt(pd) + '</b><span>Đã trả · ' + (tot ? Math.round(pd / tot * 100) : 0) + '%</span></div><div class="kp"><b>' + fmt(tot - pd) + '</b><span>Còn nợ · ' + money(owe) + '</span></div></div>';
-    h += '<div class="days"><h3>Nhóm khách</h3><table class="tq"><tr><th>Nhóm</th><th>Thuê bao</th><th>Còn nợ</th></tr>' + M.seg.map(function (s) {
+    var h = '<div class="ov"><div class="kp"><b>' + fmt(tot) + '</b><span>Thuê bao</span></div><div class="kp"><b>' + (tot ? Math.round(pd / tot * 100) : 0) + '%</b><span>Đã trả (' + fmt(pd) + ')</span></div><div class="kp"><b>' + fmt(tot - pd) + '</b><span>Còn nợ</span><small>' + money(owe) + "</small></div></div>";
+    h += '<div class="days"><h3>Nhóm khách</h3><table class="tq"><tr><th>Nhóm</th><th>Thuê bao</th><th>Còn nợ</th></tr>' + M.seg.filter(function (s) { return seg[s].n; }).map(function (s) {
       return "<tr><td>" + esc(M.segName[s]) + "</td><td>" + fmt(seg[s].n) + "</td><td>" + fmt(seg[s].u) + "</td></tr>"; }).join("") + "</table></div>";
     var start = Math.max(T + 1, M.first), cal = [];
     for (var d = start; d <= M.last; d++) {
       if (isOff(M, d)) continue;
-      var D = dayList(l, rows, d, useRes, false); cal.push('<button data-pv="' + d + '"><span>' + wd(d) + " " + ds(d) + "</span><span>Gọi " + D.call.length + " · Nhắn " + D.sms.length + "</span></button>");
+      var D = dayList(l, rows, d, useRes, false);
+      cal.push('<button data-pv="' + d + '"' + (D.list.length ? "" : " disabled") + '><span>' + wd(d) + " " + ds(d) + "</span><span>" + (D.list.length ? "khoảng <b>" + D.est + "</b> khách" : "không có lịch") + "</span></button>");
     }
-    h += '<div class="days"><h3>Lịch các ngày tới (dự kiến, nếu khách chưa trả)</h3>' + (cal.join("") || '<div class="meta">Đã hết tháng ' + esc(l.thang || "") + ".</div>") + "</div>";
+    h += '<div class="days"><h3>Các ngày tới</h3><div class="meta" style="margin:-2px 0 4px">Số khách ước tính còn chưa trả đến ngày đó. Bấm vào ngày để xem.</div>' + (cal.join("") || '<div class="meta">Đã hết tháng ' + esc(l.thang || "") + ".</div>") + "</div>";
     h += '<div class="days"><h3>Tìm thuê bao</h3><input id="qIn" class="qin" placeholder="Gõ số thuê bao hoặc mã HĐ…" value="' + esc(qText) + '"><div id="qOut"></div></div>';
     h += '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật đã trả ngày " + esc(dm(l.upd)) : "") + (useRes ? ". Khách bạn ghi \"Đã trả rồi\" cũng tính là đã trả." : ".") + "</div>";
     return h;
@@ -278,21 +278,20 @@
     document.querySelectorAll("[data-pv]").forEach(function (b) { b.onclick = function () { mPrev = +b.getAttribute("data-pv"); render(); window.scrollTo(0, 0); }; });
   }
   function previewHtml(l, rows, useRes) {
-    var D = dayList(l, rows, mPrev, useRes, false), its = D.call.concat(D.sms).map(function (it) { return adapt(l, it); });
-    return '<button class="ghost" id="pvBack" style="margin-top:6px">← Quay lại</button><div class="meta" style="margin:8px 2px">Dự kiến ngày ' + wd(mPrev) + " " + ds(mPrev) + ": gọi " + D.call.length + ", nhắn " + D.sms.length + ". Danh sách thật sẽ bớt đi khách trả trước ngày đó.</div>" +
+    var D = dayList(l, rows, mPrev, useRes, false), its = D.list.map(function (it) { return adapt(l, it); });
+    return '<button class="ghost" id="pvBack" style="margin-top:6px">← Quay lại</button><div class="meta" style="margin:8px 2px">Ngày ' + wd(mPrev) + " " + ds(mPrev) + ": " + D.list.length + " khách đến lịch nếu đến lúc đó vẫn chưa trả. Ước tính còn khoảng " + D.est + " khách thật sự phải liên hệ.</div>" +
       (its.length ? its.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Ngày này không có khách đến lịch.</div>');
   }
   function renderMonth(l) {
     var T = todayN(), M = l.meta;
     $("bSend").style.display = ""; $("nav").style.display = "flex"; $("tTq").style.display = "";
-    var D = dayList(l, l.c, T, true, true), items = D.call.concat(D.sms).map(function (it) { return adapt(l, it); });
+    var D = dayList(l, l.c, T, true, true), items = D.list.map(function (it) { return adapt(l, it); });
     VIEW = items;
-    var done = 0, ng = 0, nn = 0;
-    items.forEach(function (it) { if (resOn(l.res[it.k], T)) done++; else if (it.how === "goi") ng++; else nn++; });
+    var done = 0; items.forEach(function (it) { if (resOn(l.res[it.k], T)) done++; });
     $("title").textContent = l.ten || l.cn;
-    $("sub").textContent = (l.ten ? l.cn + " · " : "") + wd(T) + " " + ds(T) + " · đã xử lý " + done + "/" + items.length;
+    $("sub").textContent = wd(T) + " " + ds(T) + " · đã liên hệ " + done + "/" + items.length + " khách";
     $("pg").style.width = (items.length ? done / items.length * 100 : 0) + "%";
-    $("nGoi").textContent = "(" + ng + ")"; $("nNhac").textContent = "(" + nn + ")"; $("nXong").textContent = "(" + done + ")";
+    $("nLh").textContent = items.length - done; $("nXong").textContent = done;
     document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === tab); });
     var h = "";
     if (T < M.first || T > M.last) h += '<div class="warnb">Hôm nay không thuộc tháng ' + esc(l.thang || "") + " của file. " + (T > M.last ? "Hãy mở file của tháng mới." : "") + "</div>";
@@ -301,9 +300,9 @@
       if (mPrev != null) { $("main").innerHTML = previewHtml(l, l.c, true); $("pvBack").onclick = function () { mPrev = null; render(); }; return; }
       $("main").innerHTML = h + overviewHtml(l, l.c, T, true) + daysHtml(); bindOverview(l, l.c, T, true); bindDays(); return;
     }
-    var list = items.map(function (it, i) { return { it: it, i: i, r: resOn(l.res[it.k], T) }; }).filter(function (x) { return tab === "xong" ? !!x.r : !x.r && x.it.how === tab; });
-    h += list.map(function (x, k) { return cardHtml(x.it, x.i, k + 1, x.r); }).join("");
-    if (!list.length) h += '<div class="empty">' + (!items.length ? "Hôm nay không có khách đến lịch liên hệ." : tab === "xong" ? "Chưa xử lý khách nào hôm nay." : "Đã xử lý hết khách trong mục này 👍") + "</div>";
+    var K = M.K || 30, list = items.map(function (it, i) { return { it: it, i: i, r: resOn(l.res[it.k], T) }; }).filter(function (x) { return tab === "xong" ? !!x.r : !x.r; });
+    h += list.map(function (x, k) { return (tab !== "xong" && k === K && list.length > K ? '<div class="sep">Trên đây là ' + K + " khách cần liên hệ trước nhất</div>" : "") + cardHtml(x.it, x.i, k + 1, x.r); }).join("");
+    if (!list.length) h += '<div class="empty">' + (!items.length ? "Hôm nay không có khách đến lịch liên hệ." : tab === "xong" ? "Chưa liên hệ khách nào hôm nay." : "Đã liên hệ hết khách hôm nay 👍") + "</div>";
     if (D.wait && tab !== "xong") h += '<div class="meta" style="margin-top:8px">' + D.wait + " khách đã hẹn trả nên hôm nay không cần liên hệ.</div>";
     $("main").innerHTML = h + daysHtml(); bindDays();
   }
@@ -312,11 +311,11 @@
     if (dvSel != null && l.cns[dvSel]) {
       var c = l.cns[dvSel], D = dayList(l, c.c, T, false, false);
       $("title").textContent = c.ten || c.cn;
-      $("sub").textContent = c.cn + " · " + wd(T) + " " + ds(T) + " · gọi " + D.call.length + " · nhắn " + D.sms.length + " · chỉ xem";
+      $("sub").textContent = wd(T) + " " + ds(T) + " · " + D.list.length + " khách cần liên hệ · chỉ xem";
       var h = '<button class="ghost" id="dvBack" style="margin-top:6px">← Các CNKD của đơn vị</button><div class="seg2"><button data-dt="hn" class="' + (dvTab === "hn" ? "on" : "") + '">Hôm nay</button><button data-dt="tq" class="' + (dvTab === "tq" ? "on" : "") + '">Tổng quan</button></div>';
       if (dvTab === "tq" && mPrev != null) h = previewHtml(l, c.c, false);
       else if (dvTab === "tq") h += overviewHtml(l, c.c, T, false);
-      else { var its = D.call.concat(D.sms).map(function (it) { return adapt(l, it); }); h += its.length ? its.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Hôm nay CNKD này không có khách đến lịch liên hệ.</div>'; }
+      else { var its = D.list.map(function (it) { return adapt(l, it); }); h += its.length ? its.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Hôm nay CNKD này không có khách đến lịch liên hệ.</div>'; }
       $("main").innerHTML = h;
       if ($("pvBack")) $("pvBack").onclick = function () { mPrev = null; render(); };
       if ($("dvBack")) $("dvBack").onclick = function () { dvSel = null; mPrev = null; render(); window.scrollTo(0, 0); };
@@ -324,17 +323,17 @@
       if (dvTab === "tq" && mPrev == null) bindOverview(l, c.c, T, false);
       return;
     }
-    var all = [], tg = 0, tn = 0, tt = 0, tp = 0;
+    var tg = 0, tt = 0, tp = 0;
     var rowsH = l.cns.map(function (c, i) {
       var D = dayList(l, c.c, T, false, false), p = 0; c.c.forEach(function (r) { if (paidOf(l, r, kOf(r))) p++; });
-      tg += D.call.length; tn += D.sms.length; tt += c.c.length; tp += p;
-      var hi = D.call.filter(function (it) { return it.rr >= 70; }).length;
-      return '<button data-cn="' + i + '"><span>' + esc(c.ten || c.cn) + '<br><small style="color:var(--muted)">' + esc(c.cn) + " · đã trả " + (c.c.length ? Math.round(p / c.c.length * 100) : 0) + "%</small></span><span>Gọi " + D.call.length + " · Nhắn " + D.sms.length + (hi ? '<br><small style="color:var(--bad)">' + hi + " rủi ro cao</small>" : "") + "</span></button>";
+      tg += D.list.length; tt += c.c.length; tp += p;
+      var hi = D.list.filter(function (it) { return it.rr >= 70; }).length;
+      return '<button data-cn="' + i + '"><span>' + esc(c.ten || c.cn) + '<br><small style="color:var(--muted)">Đã trả ' + (c.c.length ? Math.round(p / c.c.length * 100) : 0) + "%</small></span><span><b>" + D.list.length + "</b> khách" + (hi ? '<br><small style="color:var(--bad)">' + hi + " rủi ro cao</small>" : "") + "</span></button>";
     });
     $("title").textContent = dvName(l.cn);
-    $("sub").textContent = wd(T) + " " + ds(T) + " · " + l.cns.length + " CNKD · gọi " + tg + " · nhắn " + tn;
+    $("sub").textContent = wd(T) + " " + ds(T) + " · " + l.cns.length + " CNKD · " + fmt(tg) + " khách cần liên hệ hôm nay";
     $("main").innerHTML = '<div class="ov"><div class="kp"><b>' + fmt(tt) + '</b><span>Thuê bao</span></div><div class="kp"><b>' + (tt ? Math.round(tp / tt * 100) : 0) + '%</b><span>Đã trả</span></div><div class="kp"><b>' + fmt(tt - tp) + '</b><span>Còn nợ</span></div></div>' +
-      '<div class="days"><h3>Danh sách hôm nay của các CNKD (chỉ xem)</h3>' + rowsH.join("") + "</div>" +
+      '<div class="days"><h3>Hôm nay của từng CNKD (chỉ xem)</h3>' + rowsH.join("") + "</div>" +
       '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". Trưởng đơn vị không thấy kết quả TVV ghi, nên danh sách là theo lịch.</div>" + daysHtml();
     document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); dvTab = "hn"; mPrev = null; render(); window.scrollTo(0, 0); }; });
     bindDays();
@@ -384,23 +383,22 @@
     $("tTq").style.display = "none";
     if (l.kind === "m") return renderMonth(l);
     if (l.kind === "mdv") return renderMdv(l);
-    if (tab === "tq") tab = "goi";
+    if (tab === "tq") tab = "lh";
     VIEW = l.items || [];
     $("bSend").style.display = l.kind === "dv" ? "none" : "";
     if (l.kind === "dv") return renderDv(l);
     $("nav").style.display = "flex";
-    var done = 0, ng = 0, nn = 0, nx = 0;
-    l.items.forEach(function (it) { var r = l.res[it.tb]; if (r) { done++; nx++; } else if (it.how === "goi") ng++; else nn++; });
+    var done = 0; l.items.forEach(function (it) { if (l.res[it.tb]) done++; });
     $("title").textContent = l.ten || l.cn;
     $("sub").textContent = (l.ten ? l.cn + " · " : "") + "Ngày " + dm(l.ngay) + " · đã xử lý " + done + "/" + l.items.length;
     $("pg").style.width = (l.items.length ? done / l.items.length * 100 : 0) + "%";
-    $("nGoi").textContent = "(" + ng + ")"; $("nNhac").textContent = "(" + nn + ")"; $("nXong").textContent = "(" + nx + ")";
+    $("nLh").textContent = l.items.length - done; $("nXong").textContent = done;
     document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === tab); });
     var list = l.items.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) {
-      var r = l.res[x.it.tb]; return tab === "xong" ? !!r : !r && x.it.how === tab;
+      var r = l.res[x.it.tb]; return tab === "xong" ? !!r : !r;
     });
     var h = list.map(function (x, k) { return cardHtml(x.it, x.i, k + 1, l.res[x.it.tb]); }).join("");
-    if (!list.length) h = '<div class="empty">' + (!l.items.length ? "Hôm nay không có khách đến lịch liên hệ." : tab === "xong" ? "Chưa xử lý khách nào." : "Đã xử lý hết khách trong mục này 👍") + "</div>";
+    if (!list.length) h = '<div class="empty">' + (!l.items.length ? "Hôm nay không có khách đến lịch liên hệ." : tab === "xong" ? "Chưa liên hệ khách nào." : "Đã liên hệ hết khách 👍") + "</div>";
     h += daysHtml();
     $("main").innerHTML = h; bindDays();
   }
@@ -410,40 +408,39 @@
     $("pg").style.width = "0";
     if (dvSel != null && l.cns[dvSel]) {
       var c = l.cns[dvSel], g = c.items.filter(function (it) { return it.how === "goi"; }).length;
-      $("title").textContent = c.ten || c.cn; $("sub").textContent = c.cn + " · ngày " + dm(l.ngay) + " · gọi " + g + " · nhắn " + (c.items.length - g) + " · chỉ xem";
+      $("title").textContent = c.ten || c.cn; $("sub").textContent = "Ngày " + dm(l.ngay) + " · " + c.items.length + " khách · chỉ xem";
       $("main").innerHTML = '<button class="ghost" id="dvBack" style="margin-top:6px">← Các CNKD của đơn vị</button>' +
         (c.items.length ? c.items.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Hôm nay CNKD này không có khách đến lịch liên hệ.</div>');
       $("dvBack").onclick = function () { dvSel = null; render(); window.scrollTo(0, 0); };
       return;
     }
     $("title").textContent = dvName(l.cn);
-    $("sub").textContent = "Ngày " + dm(l.ngay) + " · " + l.cns.length + " CNKD · gọi " + tg + " · nhắn " + tn;
+    $("sub").textContent = "Ngày " + dm(l.ngay) + " · " + l.cns.length + " CNKD · " + (tg + tn) + " khách";
     $("main").innerHTML = '<div class="days"><h3>Danh sách hôm nay của các CNKD (chỉ xem)</h3>' + l.cns.map(function (c, i) {
       var g = c.items.filter(function (it) { return it.how === "goi"; }).length, hi = c.items.filter(function (it) { return it.rr >= 70; }).length;
-      return '<button data-cn="' + i + '"><span>' + esc(c.ten || c.cn) + '<br><small style="color:var(--muted)">' + esc(c.cn) + "</small></span><span>Gọi " + g + " · Nhắn " + (c.items.length - g) + (hi ? '<br><small style="color:var(--bad)">' + hi + " rủi ro cao</small>" : "") + "</span></button>";
+      return '<button data-cn="' + i + '"><span>' + esc(c.ten || c.cn) + '<br><small style="color:var(--muted)">' + esc(c.cn) + "</small></span><span><b>" + c.items.length + "</b> khách" + (hi ? '<br><small style="color:var(--bad)">' + hi + " rủi ro cao</small>" : "") + "</span></button>";
     }).join("") + "</div>" + '<div class="meta" style="margin-top:10px">Kết quả gọi của từng TVV do TVV gửi về điều hành; trưởng đơn vị xem danh sách để đôn đốc.</div>' + daysHtml();
     document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); render(); window.scrollTo(0, 0); }; });
     bindDays();
   }
+  /* thẻ khách: số thuê bao (bấm để chép), lý do, tiền và ngày chặn; lịch sử ẩn trong "Chi tiết" */
   function cardHtml(it, i, k, r, ro) {
-    var hi = it.rr >= 70;
-    return '<div class="card' + (r ? " done" : "") + '" data-i="' + i + '">' +
-      '<div class="top"><span class="num">#' + k + " · " + esc(it.nhom) + '</span><span class="rr' + (hi ? " h" : "") + '">Rủi ro ' + it.rr + "%</span></div>" +
-      '<div class="tb">' + esc(it.tb) + "</div>" +
+    var lv = it.rr >= 70 ? "h" : it.rr >= 40 ? "m" : "";
+    return '<div class="card' + (r ? " done" : "") + (lv ? " lv-" + lv : "") + '" data-i="' + i + '">' +
+      '<div class="top"><span class="num">' + k + '</span><button class="tb" data-cp="' + esc(it.tb) + '">' + esc(it.tb) + '</button><span class="rr ' + lv + '">Rủi ro ' + it.rr + "%</span></div>" +
       '<div class="ly">' + esc(it.ly) + "</div>" +
-      (it.tt && !/bình thường/i.test(it.tt) ? '<div class="ls" style="color:#b3261e;font-weight:600">Trạng thái TB: ' + esc(it.tt) + "</div>" : "") +
-      '<div class="meta">Cước <b>' + fmt(it.cuoc) + " đ</b> · Chặn <b>" + esc(it.chan) + "</b>" + (it.quen ? " · Hay trả <b>" + esc(it.quen) + "</b>" : "") + "</div>" +
-      (it.ls ? '<div class="ls">' + esc(it.ls) + "</div>" : "") +
-      '<div class="copy"><button class="chip" data-cp="' + esc(it.tb) + '">📋 Chép thuê bao</button>' + (it.hd ? '<button class="chip" data-cp="' + esc(it.hd) + '">📋 Mã HĐ ' + esc(it.hd) + "</button>" : "") + "</div>" +
+      '<div class="meta"><b>' + fmt(it.cuoc) + " đ</b> · chặn <b>" + esc(it.chan) + "</b>" + (it.quen ? " · hay trả " + esc(it.quen) : "") + "</div>" +
+      (it.tt && !/bình thường/i.test(it.tt) ? '<div class="ttb">' + esc(it.tt) + "</div>" : "") +
+      '<details class="dt"><summary>Chi tiết</summary><div>' + esc(it.nhom) + (it.hd ? ' · Mã HĐ <button class="lk" data-cp="' + esc(it.hd) + '">' + esc(it.hd) + "</button>" : "") + "</div>" + (it.ls ? "<div>" + esc(it.ls) + "</div>" : "") + "</details>" +
       (r ? '<div class="res"><span>' + esc(KQ[r.kq]) + (r.hen ? " " + dm(r.hen) : "") + (r.lydo ? ": " + esc(r.lydo) : "") + (r.note ? " · " + esc(r.note) : "") + '</span><button data-undo="' + i + '">Sửa</button></div>'
-        : ro ? "" : '<div class="acts"><button class="b-hen" data-k="hen">Hứa trả</button><button class="b-tra" data-k="tra">Đã trả rồi</button><button class="b-kn" data-k="kn">Không nghe máy</button><button class="b-khac" data-k="khac">Khác…</button></div>') +
+        : ro ? "" : '<div class="acts"><button class="b-hen" data-k="hen">Hẹn trả</button><button class="b-tra" data-k="tra">Đã trả</button><button class="b-kn" data-k="kn">Không nghe</button><button class="b-khac" data-k="khac">Khác</button></div>') +
       "</div>";
   }
   function startHtml() {
-    return '<div class="start"><h2>Hướng dẫn sử dụng</h2><div>Đầu tháng bạn nhận 1 file cả tháng qua Zalo. Mở 1 lần, mỗi ngày app tự cho biết hôm nay cần gọi, cần nhắn khách nào.</div>' +
+    return '<div class="start"><h2>Hướng dẫn sử dụng</h2><div>Đầu tháng bạn nhận 1 file cả tháng qua Zalo. Mở 1 lần, mỗi ngày app tự cho biết hôm nay cần liên hệ khách nào.</div>' +
       "<ol><li>Trong Zalo, bấm vào file <b>…_Thang…xlsx</b> rồi chọn <b>Lưu vào Tệp</b> (iPhone) hoặc <b>Tải về</b> (Android).</li>" +
       "<li>Bấm <b>Mở file</b> bên dưới, chọn file vừa lưu, chọn tên và nhập mã PIN.</li>" +
-      "<li>Mỗi ngày mở app, gọi từ trên xuống, bấm kết quả cho từng khách. Mục <b>Tổng quan</b> cho xem toàn bộ thuê bao và lịch các ngày tới.</li>" +
+      "<li>Mỗi ngày mở app, liên hệ (gọi hoặc nhắn) từ trên xuống, bấm kết quả cho từng khách. Bấm số thuê bao để chép. Mục <b>Tổng quan</b> cho xem toàn bộ thuê bao và các ngày tới.</li>" +
       "<li>Khi điều hành gửi file <b>…_DaTra_…</b>, mở file đó để app bỏ khách đã trả. Cuối ngày hoặc cuối tuần bấm <b>Gửi kết quả</b>.</li></ol>" +
       '<button class="big" onclick="document.getElementById(\'file\').click()">📂 Mở file danh sách</button>' +
       '<div class="meta" style="margin-top:12px">Dữ liệu chỉ lưu trên điện thoại này. App chạy được cả khi không có mạng.</div></div>' + daysHtml();
@@ -459,7 +456,7 @@
     }).join("") + "</div>" + who;
   }
   function bindDays() {
-    var c = $("chgMe"); if (c) c.onclick = function (e) { e.preventDefault(); if (confirm("Đổi người dùng? App quên tên và mã PIN của " + st.me + ", lần mở file tới sẽ hỏi lại.")) { delete st.me; delete st.pin; delete st.role; delete st.myName; save(); render(); } }; document.querySelectorAll("[data-day]").forEach(function (b) { b.onclick = function () { st.active = b.getAttribute("data-day"); save(); tab = "goi"; dvSel = null; mPrev = null; render(); window.scrollTo(0, 0); }; }); }
+    var c = $("chgMe"); if (c) c.onclick = function (e) { e.preventDefault(); if (confirm("Đổi người dùng? App quên tên và mã PIN của " + st.me + ", lần mở file tới sẽ hỏi lại.")) { delete st.me; delete st.pin; delete st.role; delete st.myName; save(); render(); } }; document.querySelectorAll("[data-day]").forEach(function (b) { b.onclick = function () { st.active = b.getAttribute("data-day"); save(); tab = "lh"; dvSel = null; mPrev = null; render(); window.scrollTo(0, 0); }; }); }
 
   $("main").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
