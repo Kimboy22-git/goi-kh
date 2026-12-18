@@ -30,6 +30,8 @@
       localStorage.setItem(KEY, JSON.stringify(Object.assign({}, st, { lists: lists })));
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
+  var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>"};
+  function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
   function dm(iso) { var p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] : iso; }
@@ -247,7 +249,7 @@
       var k = kOf(c), p = paidOf(l, c, k) || (useRes && selfPaid((l.res || {})[k])), g = seg[M.seg[c[4]]];
       g.n++; if (p) pd++; else { g.u++; owe += c[2]; }
     });
-    var h = '<div style="margin-top:12px"><input id="qIn" class="qin" placeholder="🔍 Tìm số thuê bao hoặc mã HĐ…" value="' + esc(qText) + '"><div id="qOut"></div></div>';
+    var h = '<div class="qwrap">' + ic("search") + '<input id="qIn" class="qin" placeholder="Tìm số thuê bao hoặc mã HĐ" value="' + esc(qText) + '"><div id="qOut"></div></div>';
     h += '<div class="ov"><div class="kp"><b>' + fmt(tot) + '</b><span>Thuê bao</span></div><div class="kp"><b>' + (tot ? Math.round(pd / tot * 100) : 0) + '%</b><span>Đã trả (' + fmt(pd) + ')</span></div><div class="kp"><b>' + fmt(tot - pd) + '</b><span>Còn nợ</span><small>' + money(owe) + "</small></div></div>";
     h += '<div class="days"><h3>Nhóm khách</h3><table class="tq"><tr><th>Nhóm</th><th>Thuê bao</th><th>Còn nợ</th></tr>' + M.seg.filter(function (s) { return seg[s].n; }).map(function (s) {
       return "<tr><td>" + esc(M.segName[s]) + "</td><td>" + fmt(seg[s].n) + "</td><td>" + fmt(seg[s].u) + "</td></tr>"; }).join("") + "</table></div>";
@@ -272,7 +274,7 @@
         (!p ? '<div class="meta">Lần liên hệ tới theo lịch: <b>' + (nt >= 0 ? wd(nt) + " " + ds(nt) : "không còn") + "</b></div>" : "") +
         (c[12] ? '<div class="ls">' + esc(histTxt(M, c[12])) + "</div>" : "") +
         (last ? '<div class="ls">Đã ghi ' + esc(ds(last.d)) + ": " + esc(KQ[last.kq]) + (last.hen ? " " + dm(last.hen) : "") + (last.lydo ? ", " + esc(last.lydo) : "") + "</div>" : "") +
-        '<div class="copy"><button class="chip" data-cp="' + esc(c[0] || c[1]) + '">📋 Chép thuê bao</button></div></div>';
+        '<div class="copy"><button class="chip" data-cp="' + esc(c[0] || c[1]) + '">' + ic("copy") + " Chép thuê bao</button></div></div>";
     }).join("") + (hit.length > 30 ? '<div class="meta">… còn ' + (hit.length - 30) + " thuê bao, gõ thêm số.</div>" : "");
   }
   function bindOverview(l, rows, T, useRes) {
@@ -281,7 +283,7 @@
   }
   function previewHtml(l, rows, useRes) {
     var D = dayList(l, rows, mPrev, useRes, false), its = D.list.map(function (it) { return adapt(l, it); });
-    return '<button class="ghost" id="pvBack" style="margin-top:6px">← Quay lại</button><div class="meta" style="margin:8px 2px">Ngày ' + wd(mPrev) + " " + ds(mPrev) + ": " + D.list.length + " khách đến lịch nếu đến lúc đó vẫn chưa trả. Ước tính còn khoảng " + D.est + " khách thật sự phải liên hệ.</div>" +
+    return '<button class="ghost" id="pvBack" style="margin-top:6px">' + ic("back") + ' Quay lại</button><div class="meta" style="margin:8px 2px">Ngày ' + wd(mPrev) + " " + ds(mPrev) + ": " + D.list.length + " khách đến lịch nếu đến lúc đó vẫn chưa trả. Ước tính còn khoảng " + D.est + " khách thật sự phải liên hệ.</div>" +
       (its.length ? its.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Ngày này không có khách đến lịch.</div>');
   }
   function renderMonth(l) {
@@ -296,7 +298,7 @@
     $("pg").style.width = (items.length ? done / items.length * 100 : 0) + "%";
     badge(left);
     var h = "";
-    if (T < M.first || T > M.last) h += '<div class="warnb">Hôm nay không thuộc tháng ' + esc(l.thang || "") + " của file. " + (T > M.last ? "Hãy mở file của tháng mới (bấm Thêm → Mở file)." : "") + "</div>";
+    if (T < M.first || T > M.last) h += '<div class="warnb">Hôm nay không thuộc tháng ' + esc(l.thang || "") + " của file. " + (T > M.last ? "Hãy mở file của tháng mới (mục Thêm, chọn Mở file)." : "") + "</div>";
     else if (isOff(M, T)) h += '<div class="warnb">Hôm nay là ngày nghỉ, không có lịch liên hệ.</div>';
     if (tab === "tq") {
       if (mPrev != null) { $("main").innerHTML = previewHtml(l, l.c, true); $("pvBack").onclick = function () { mPrev = null; render(); }; return; }
@@ -315,15 +317,15 @@
   var doneOpen = false;
   function listHtml(pend, dn, K, total, wait, nextTxt) {
     var h = "";
-    if (pend.length && !dn.length) h += '<div class="hello">Làm từ trên xuống: <b>Chép</b> số thuê bao → liên hệ khách → bấm <b>kết quả</b>. Khách đã xong sẽ tự chuyển xuống dưới.</div>';
+    if (pend.length && !dn.length) h += '<div class="hello">Làm lần lượt từ trên xuống: chép số thuê bao, liên hệ khách, rồi bấm kết quả. Khách đã xong tự chuyển xuống cuối danh sách.</div>';
     h += pend.map(function (x, k) { return (k === K && pend.length > K ? '<div class="sep">Trên đây là ' + K + " khách cần liên hệ trước nhất</div>" : "") + cardHtml(x.it, x.i, k + 1, null); }).join("");
     if (!pend.length) {
       var nx = nextTxt ? nextTxt() : "";
-      h += total ? '<div class="empty"><div style="font-size:34px">🎉</div><b style="color:var(--ink);font-size:17px">Đã liên hệ hết khách hôm nay</b><div style="margin-top:6px">Bấm nút dưới để gửi kết quả cho điều hành.</div>' + (nx ? '<div style="margin-top:6px">' + nx + "</div>" : "") + '<button class="big" data-send>📤 Gửi kết quả</button></div>'
-        : '<div class="empty"><div style="font-size:34px">☕</div><b style="color:var(--ink);font-size:17px">Hôm nay không có khách cần liên hệ</b>' + (nx ? '<div style="margin-top:6px">' + nx + "</div>" : "") + "</div>";
+      h += total ? '<div class="empty"><div class="eic ok">' + ic("okc") + '</div><b style="color:var(--ink);font-size:17px">Đã liên hệ hết khách hôm nay</b><div style="margin-top:6px">Bấm nút dưới để gửi kết quả cho điều hành.</div>' + (nx ? '<div style="margin-top:6px">' + nx + "</div>" : "") + '<button class="big" data-send>Gửi kết quả</button></div>'
+        : '<div class="empty"><div class="eic">' + ic("cal") + '</div><b style="color:var(--ink);font-size:17px">Hôm nay không có khách cần liên hệ</b>' + (nx ? '<div style="margin-top:6px">' + nx + "</div>" : "") + "</div>";
     }
     if (wait && pend.length) h += '<div class="meta" style="margin-top:10px;text-align:center">' + wait + " khách đã hẹn trả nên hôm nay không cần liên hệ.</div>";
-    if (dn.length) h += '<details class="donebox"' + (doneOpen ? " open" : "") + '><summary>✓ Đã liên hệ hôm nay: ' + dn.length + " khách</summary>" + dn.map(function (x, k) { return cardHtml(x.it, x.i, k + 1, x.r); }).join("") + "</details>";
+    if (dn.length) h += '<details class="donebox"' + (doneOpen ? " open" : "") + '><summary><span>' + ic("check") + " Đã liên hệ hôm nay: " + dn.length + " khách</span>" + ic("down", "chev") + "</summary>" + dn.map(function (x, k) { return cardHtml(x.it, x.i, k + 1, x.r); }).join("") + "</details>";
     return h;
   }
   function bindList() { var d = document.querySelector(".donebox"); if (d) d.addEventListener("toggle", function () { doneOpen = d.open; }); }
@@ -333,7 +335,7 @@
       var c = l.cns[dvSel], D = dayList(l, c.c, T, false, false);
       $("title").textContent = c.ten || c.cn;
       $("sub").textContent = wd(T) + " " + ds(T) + " · " + D.list.length + " khách cần liên hệ · chỉ xem";
-      var h = '<button class="ghost" id="dvBack" style="margin-top:6px">← Các CNKD của đơn vị</button><div class="seg2"><button data-dt="hn" class="' + (dvTab === "hn" ? "on" : "") + '">Hôm nay</button><button data-dt="tq" class="' + (dvTab === "tq" ? "on" : "") + '">Tổng quan</button></div>';
+      var h = '<button class="ghost" id="dvBack" style="margin-top:6px">' + ic("back") + ' Các CNKD của đơn vị</button><div class="seg2"><button data-dt="hn" class="' + (dvTab === "hn" ? "on" : "") + '">Hôm nay</button><button data-dt="tq" class="' + (dvTab === "tq" ? "on" : "") + '">Tổng quan</button></div>';
       if (dvTab === "tq" && mPrev != null) h = previewHtml(l, c.c, false);
       else if (dvTab === "tq") h += overviewHtml(l, c.c, T, false);
       else { var its = D.list.map(function (it) { return adapt(l, it); }); h += its.length ? its.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Hôm nay CNKD này không có khách đến lịch liên hệ.</div>'; }
@@ -438,7 +440,7 @@
     if (dvSel != null && l.cns[dvSel]) {
       var c = l.cns[dvSel];
       $("title").textContent = c.ten || c.cn; $("sub").textContent = "Ngày " + dm(l.ngay) + " · " + c.items.length + " khách · chỉ xem";
-      $("main").innerHTML = '<button class="ghost" id="dvBack" style="margin-top:6px">← Các CNKD của đơn vị</button>' +
+      $("main").innerHTML = '<button class="ghost" id="dvBack" style="margin-top:6px">' + ic("back") + " Các CNKD của đơn vị</button>" +
         (c.items.length ? c.items.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Hôm nay CNKD này không có khách đến lịch liên hệ.</div>');
       $("dvBack").onclick = function () { dvSel = null; render(); window.scrollTo(0, 0); };
       return;
@@ -460,36 +462,36 @@
     if (it.hd) more.push('Mã HĐ <button class="lk" data-cp="' + esc(it.hd) + '">' + esc(it.hd) + "</button> (bấm để chép)");
     if (it.ls) more.push(esc(it.ls));
     return '<div class="card' + (r ? " done" : "") + (lv && !r ? " lv-" + lv : "") + '" data-i="' + i + '">' +
-      '<div class="top"><span class="num">' + k + '</span><span class="tbx">' + esc(it.tb) + '</span><button class="cpb" data-cp="' + esc(it.tb) + '">📋 Chép</button></div>' +
+      '<div class="top"><span class="num">' + k + '</span><span class="tbx">' + esc(it.tb) + '</span><button class="cpb" data-cp="' + esc(it.tb) + '">' + ic("copy") + " Chép</button></div>" +
       '<div class="ly">' + esc(it.ly) + "</div>" +
       '<div class="meta"><b>' + fmt(it.cuoc) + " đ</b> · chặn <b>" + esc(it.chan) + "</b>" + (lv && !r ? ' <span class="tag ' + lv + '">' + (lv === "h" ? "Ưu tiên cao" : "Ưu tiên vừa") + "</span>" : "") + "</div>" +
-      (it.tt && !/bình thường/i.test(it.tt) ? '<div class="ttb">⚠ ' + esc(it.tt) + "</div>" : "") +
+      (it.tt && !/bình thường/i.test(it.tt) ? '<div class="ttb">' + ic("alert") + " " + esc(it.tt) + "</div>" : "") +
       '<button class="more" data-more>Xem thêm</button><div class="dt" hidden>' + more.join("<br>") + "</div>" +
-      (r ? '<div class="res"><span>✓ ' + esc(KQ[r.kq]) + (r.hen ? " " + dm(r.hen) : "") + (r.lydo ? ": " + esc(r.lydo) : "") + (r.note ? " · " + esc(r.note) : "") + '</span><button data-undo="' + i + '">Sửa</button></div>'
-        : ro ? "" : '<div class="acts"><button class="b-hen" data-k="hen"><i>🤝</i>Hẹn trả</button><button class="b-tra" data-k="tra"><i>✅</i>Đã trả</button><button class="b-kn" data-k="kn"><i>📵</i>Không nghe</button><button class="b-khac" data-k="khac"><i>💬</i>Khác</button></div>') +
+      (r ? '<div class="res"><span>' + ic("check") + " " + esc(KQ[r.kq]) + (r.hen ? " " + dm(r.hen) : "") + (r.lydo ? ": " + esc(r.lydo) : "") + (r.note ? " · " + esc(r.note) : "") + '</span><button data-undo="' + i + '">Sửa</button></div>'
+        : ro ? "" : '<div class="acts"><button class="b-hen" data-k="hen">' + ic("cal") + 'Hẹn trả</button><button class="b-tra" data-k="tra">' + ic("okc") + 'Đã trả</button><button class="b-kn" data-k="kn">' + ic("phoneoff") + 'Không nghe</button><button class="b-khac" data-k="khac">' + ic("msg") + "Khác</button></div>") +
       "</div>";
   }
   function startHtml(back) {
-    return (back ? '<button class="ghost" id="hBack" style="margin-top:8px">← Quay lại danh sách</button>' : "") +
+    return (back ? '<button class="ghost" id="hBack" style="margin-top:8px">' + ic("back") + " Quay lại danh sách</button>" : "") +
       '<div class="start"><h2>Cách dùng</h2><div class="meta">Đầu tháng điều hành gửi bạn <b>1 file cả tháng</b> qua Zalo. Mở 1 lần, mỗi ngày app tự cho biết cần liên hệ khách nào.</div>' +
       '<ol class="steps"><li><span>Trong Zalo, bấm vào file <b>…_Thang…xlsx</b> rồi chọn <b>Lưu vào Tệp</b> (iPhone) hoặc <b>Tải về</b> (Android).</span></li>' +
       "<li><span>Bấm <b>Mở file</b>, chọn file vừa lưu, chọn tên của bạn và nhập mã PIN. Chỉ làm 1 lần.</span></li>" +
       "<li><span>Mỗi ngày mở app ở mục <b>Hôm nay</b>: bấm <b>Chép</b> số thuê bao, liên hệ khách, rồi bấm 1 trong 4 nút kết quả.</span></li>" +
       "<li><span>Cuối ngày bấm <b>Gửi kết quả</b> ở thanh dưới, chọn Zalo, gửi cho điều hành.</span></li></ol>" +
-      '<button class="big" data-open>📂 Mở file danh sách</button>' +
+      '<button class="big" data-open>Mở file danh sách</button>' +
       '<div class="meta" style="margin-top:12px">Khi điều hành gửi file <b>…_DaTra_…</b>, mở file đó cũng bằng nút Mở file để app bỏ khách đã trả. Dữ liệu chỉ lưu trên điện thoại này, app chạy được cả khi không có mạng.</div></div>';
   }
   /* menu Thêm: mở file, các danh sách trên máy, đổi người dùng, hướng dẫn */
   function menuHtml() {
     var ids = Object.keys(st.lists).sort(function (a, b) { return st.lists[b].ngay.localeCompare(st.lists[a].ngay); });
-    var h = '<button class="mi" data-open><i>📂</i><span>Mở file<small>File cả tháng, hoặc file cập nhật đã trả do điều hành gửi</small></span></button>';
+    var h = '<button class="mi" data-open>' + ic("folder") + '<span>Mở file<small>File cả tháng, hoặc file cập nhật đã trả do điều hành gửi</small></span></button>';
     if (ids.length > 1) h += '<div class="mh">Danh sách trên máy</div>' + ids.map(function (id) {
       var l = st.lists[id], lab = l.kind === "m" || l.kind === "mdv" ? "cả tháng " + (l.thang || "") : "ngày " + dm(l.ngay);
       var nm = l.kind === "dv" || l.kind === "mdv" ? dvName(l.cn) : (l.ten || l.cn);
-      return '<button class="mi' + (id === st.active ? " cur" : "") + '" data-day="' + esc(id) + '"><i>' + (id === st.active ? "▶" : "📄") + "</i><span>" + esc(nm) + "<small>" + esc(lab) + (id === st.active ? " · đang mở" : "") + "</small></span></button>";
+      return '<button class="mi' + (id === st.active ? " cur" : "") + '" data-day="' + esc(id) + '">' + ic(id === st.active ? "cur" : "file") + "<span>" + esc(nm) + "<small>" + esc(lab) + (id === st.active ? " · đang mở" : "") + "</small></span></button>";
     }).join("");
-    h += '<div class="mh">Khác</div><button class="mi" data-help><i>❓</i><span>Hướng dẫn sử dụng</span></button>';
-    if (st.me) h += '<button class="mi" id="chgMe"><i>👤</i><span>Đổi người dùng<small>Đang dùng: ' + esc(st.myName || st.me) + (st.myName ? " (" + esc(st.me) + ")" : "") + (st.pin ? " · đã lưu mã PIN" : "") + "</small></span></button>";
+    h += '<div class="mh">Khác</div><button class="mi" data-help>' + ic("help") + '<span>Hướng dẫn sử dụng</span></button>';
+    if (st.me) h += '<button class="mi" id="chgMe">' + ic("user") + '<span>Đổi người dùng<small>Đang dùng: ' + esc(st.myName || st.me) + (st.myName ? " (" + esc(st.me) + ")" : "") + (st.pin ? " · đã lưu mã PIN" : "") + "</small></span></button>";
     return h;
   }
   $("bMore").onclick = function () { $("menuBody").innerHTML = menuHtml(); $("dMenu").showModal(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); };
@@ -534,7 +536,7 @@
     if (l.kind === "m") { var T0 = todayN(); prev = (l.res[it.k] || []).slice(); r.d = T0; r.how = it.how; r.rr = it.rr; l.res[it.k] = prev.filter(function (x) { return x.d !== T0; }).concat([r]); }
     else { prev = l.res[it.tb]; l.res[it.tb] = r; }
     save(); render();
-    toast("✓ " + KQ[r.kq] + (r.hen ? " " + dm(r.hen) : "") + " · " + it.tb, function () {
+    toast("Đã ghi: " + KQ[r.kq] + (r.hen ? " " + dm(r.hen) : "") + " · " + it.tb, function () {
       if (l.kind === "m") { if (prev.length) l.res[it.k] = prev; else delete l.res[it.k]; }
       else if (prev) l.res[it.tb] = prev; else delete l.res[it.tb];
       save(); render();

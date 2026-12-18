@@ -33,7 +33,7 @@ main{padding:4px 12px calc(var(--tabh) + 24px + env(safe-area-inset-bottom))}
 .tabbar button.on{color:var(--dark)}
 .tabbar button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--acc);border-radius:0 0 3px 3px}
 .tabbar .bd{position:absolute;top:7px;left:calc(50% + 6px);background:var(--acc);color:#fff;border-radius:10px;font-size:11px;min-width:19px;padding:1px 5px;line-height:15px}
-.tabbar #bSend{color:var(--dark)}
+
 /* thẻ khách */
 .card{background:var(--card);border:1px solid var(--line);border-left:5px solid #d8c9a6;border-radius:8px;padding:12px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .card.lv-h{border-left-color:var(--bad)}.card.lv-m{border-left-color:#e3a33b}
@@ -64,8 +64,7 @@ main{padding:4px 12px calc(var(--tabh) + 24px + env(safe-area-inset-bottom))}
 .donebox{margin-top:16px}
 .donebox>summary{list-style:none;background:#eef7f0;border:1px solid #cfe5d4;color:#14532d;border-radius:8px;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between}
 .donebox>summary::-webkit-details-marker{display:none}
-.donebox>summary::after{content:"Xem ▾";font-weight:600;font-size:14px}
-.donebox[open]>summary::after{content:"Ẩn ▴"}
+.donebox .chev{transition:transform .2s}.donebox[open] .chev{transform:rotate(180deg)}
 .hello{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-top:10px;font-size:14.5px}
 .hello b{color:var(--dark)}
 .empty{text-align:center;color:var(--muted);padding:32px 20px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:12px}
@@ -132,6 +131,33 @@ dialog#dPin input{width:100%;font:18px inherit;font-family:inherit;padding:11px;
 .toast.on{opacity:.96;transform:none;pointer-events:auto}
 .toast button{flex:none;border:0;background:none;color:#f6d77a;font:700 15px inherit;font-family:inherit;padding:2px 4px}
 input[type=file]{display:none}
+
+/* biểu tượng nét đơn sắc */
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.tabbar svg.i{width:23px;height:23px;stroke-width:1.8}
+.acts{gap:6px}
+.acts button{min-height:52px;color:var(--ink);border:1px solid transparent;font-weight:600}
+.acts button svg.i{width:21px;height:21px}
+.b-hen{background:#edf3f9!important;border-color:#cddcec!important;color:#1f4e79!important}
+.b-tra{background:#ecf6ef!important;border-color:#c7e3cf!important;color:#1d6b30!important}
+.b-kn{background:#f3f1ed!important;border-color:#e0dbd2!important;color:#4f4a42!important}
+.b-khac{background:#fbefee!important;border-color:#f0d0cd!important;color:#9b1c1c!important}
+.cpb{display:inline-flex;align-items:center;gap:5px}
+.ttb{display:flex;align-items:center;gap:5px}
+.res span{display:flex;align-items:center;gap:6px}
+.donebox>summary span{display:flex;align-items:center;gap:7px}
+.donebox>summary{align-items:center}
+.mi svg.i{width:22px;height:22px;color:var(--muted)}
+.mi.cur svg.i{color:var(--acc)}
+.ghost{display:flex;align-items:center;justify-content:center;gap:6px}
+.eic{display:flex;justify-content:center;margin-bottom:8px;color:var(--muted)}
+.eic svg.i{width:44px;height:44px;stroke-width:1.6}
+.eic.ok{color:var(--ok)}
+.qwrap{position:relative;margin-top:12px}
+.qwrap>svg.i{position:absolute;left:13px;top:14px;color:var(--muted);width:20px;height:20px}
+.qwrap .qin{padding-left:42px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#faf7f1;border-radius:8px;padding:7px 10px;font:600 13.5px inherit;font-family:inherit;color:var(--dark)}
+.copy{margin-top:8px}
 </style>
 </head>
 <body>
@@ -143,10 +169,10 @@ input[type=file]{display:none}
 </header>
 <main id="main"></main>
 <nav class="tabbar" id="nav">
-  <button data-t="lh" class="on" id="tLh"><span class="ic">📋</span>Hôm nay<span class="bd" id="nLh" hidden></span></button>
-  <button data-t="tq" id="tTq"><span class="ic">📊</span>Tổng quan</button>
-  <button id="bSend"><span class="ic">📤</span>Gửi kết quả</button>
-  <button id="bMore"><span class="ic">☰</span>Thêm</button>
+  <button data-t="lh" class="on" id="tLh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Hôm nay<span class="bd" id="nLh" hidden></span></button>
+  <button data-t="tq" id="tTq"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 16v-5M13 16V7M18 16v-8"/></svg>Tổng quan</button>
+  <button id="bSend"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Gửi kết quả</button>
+  <button id="bMore"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Thêm</button>
 </nav>
 <input type="file" id="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple>
 
