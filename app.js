@@ -5,7 +5,7 @@
   var KEY = "goi-ftth:v1", st = load(), tab = "lh", curDlg = null, dvSel = null;
   var KQ = { hen: "Hứa trả", tra: "Đã trả rồi", kn: "Không nghe máy", khac: "Khác" };
 
-  /* danh sách cả tháng lớn (trưởng đơn vị xem cả khu vực) được nén khi lưu để vừa bộ nhớ của trình duyệt */
+  /* danh sách cả tháng lớn (GĐKV/NVKDĐB xem cả khu vực) được nén khi lưu để vừa bộ nhớ của trình duyệt */
   var ZC = typeof WeakMap !== "undefined" ? new WeakMap() : null;
   function zpack(v) {
     var z = ZC && ZC.get(v); if (z) return z;
@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-17";
+  var APPV = "goi-ftth-18";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -43,7 +43,7 @@
   function L() { return st.active && st.lists[st.active]; }
 
   /* ---------- mở file do điều hành gửi ---------- */
-  var ROLE = { tvv: "TVV", tdv: "Trưởng đơn vị" };
+  var ROLE = { tvv: "TVV", tdv: "GĐKV/NVKDĐB" };
   function roleName(u) { return (u.vt === "tdv" && u.rl) || ROLE[u.vt] || ""; }
   $("file").onchange = function () {
     var fs = Array.prototype.slice.call($("file").files); $("file").value = "";
@@ -377,7 +377,7 @@
     $("sub").textContent = (l.rl ? l.rl + " · " : "") + dvName(l.cn) + " · " + l.cns.length + " CNKD";
     $("main").innerHTML = '<div class="ov"><div class="kp"><b>' + fmt(tt) + '</b><span>Thuê bao</span></div><div class="kp"><b>' + (tt ? Math.round(tp / tt * 100) : 0) + '%</b><span>Đã trả</span></div><div class="kp"><b>' + fmt(tt - tp) + '</b><span>Còn nợ</span></div></div>' +
       '<div class="days"><h3>' + wd(T) + " " + ds(T) + ": " + fmt(tg) + " khách cần liên hệ (chỉ xem)</h3>" + rowsH.join("") + "</div>" +
-      '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". Trưởng đơn vị không thấy kết quả TVV ghi, nên danh sách là theo lịch.</div>";
+      '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". GĐKV/NVKDĐB không thấy kết quả TVV ghi, nên danh sách là theo lịch.</div>";
     document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); dvTab = "hn"; mPrev = null; render(); window.scrollTo(0, 0); }; });
   }
   function metaOf(d) { return { first: d.first, last: d.last, T4: d.T4, K: d.K, hol: d.hol || [], noSun: d.noSun, risk: d.risk, seg: d.seg, segName: d.segName, hl: d.hl || [] }; }
@@ -419,7 +419,7 @@
   /* ---------- hiển thị ---------- */
   document.querySelectorAll(".tabbar [data-t]").forEach(function (b) { b.onclick = function () { help = false; tab = b.getAttribute("data-t"); mPrev = null; render(); window.scrollTo(0, 0); }; });
   var help = false;
-  /* thanh dưới: tvv = đủ 4 nút; day = danh sách 1 ngày (không có Tổng quan); view = chỉ xem (trưởng đơn vị, màn bắt đầu) */
+  /* thanh dưới: tvv = đủ 4 nút; day = danh sách 1 ngày (không có Tổng quan); view = chỉ xem (GĐKV/NVKDĐB, màn bắt đầu) */
   function bar(mode) {
     $("nav").style.display = "flex";
     $("tLh").style.display = mode === "view" ? "none" : "";
@@ -477,7 +477,7 @@
     $("main").innerHTML = '<div class="days"><h3>Danh sách hôm nay của các CNKD (chỉ xem)</h3>' + l.cns.map(function (c, i) {
       var hi = c.items.filter(function (it) { return it.rr >= 70; }).length;
       return '<button data-cn="' + i + '"><span>' + esc(c.ten || c.cn) + '<br><small style="color:var(--muted)">' + esc(c.cn) + "</small></span><span><b>" + c.items.length + "</b> khách" + (hi ? '<br><small style="color:var(--bad)">' + hi + " ưu tiên cao</small>" : "") + "</span></button>";
-    }).join("") + "</div>" + '<div class="meta" style="margin-top:10px">Kết quả gọi của từng TVV do TVV gửi về điều hành; trưởng đơn vị xem danh sách để đôn đốc.</div>';
+    }).join("") + "</div>" + '<div class="meta" style="margin-top:10px">Kết quả gọi của từng TVV do TVV gửi về điều hành; GĐKV/NVKDĐB xem danh sách để đôn đốc.</div>';
     document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); render(); window.scrollTo(0, 0); }; });
   }
   /* thẻ khách: số thuê bao + nút Chép, lý do, tiền, ngày chặn; phần còn lại ẩn trong "Xem thêm" */
@@ -526,7 +526,7 @@
   function menuHtml() {
     var ids = Object.keys(st.lists).sort(function (a, b) { return st.lists[b].ngay.localeCompare(st.lists[a].ngay); });
     if (!st.me && L()) { var l0 = L(); st.me = l0.cn; st.myName = st.myName || l0.ten || ""; if (l0.kind === "dv" || l0.kind === "mdv") st.role = "tdv"; }
-    var h = st.me ? '<button class="mi acc" data-acc>' + '<span class="av2">' + esc(initials(st.myName || st.me)) + '</span><span>' + esc(st.myName || st.me) + "<small>" + esc(st.role === "tdv" ? (st.rl || "Trưởng đơn vị") : "TVV") + " · " + esc(st.me) + "</small></span>" + ic("right", "chev") + "</button>" : "";
+    var h = st.me ? '<button class="mi acc" data-acc>' + '<span class="av2">' + esc(initials(st.myName || st.me)) + '</span><span>' + esc(st.myName || st.me) + "<small>" + esc(st.role === "tdv" ? (st.rl || "GĐKV/NVKDĐB") : "TVV") + " · " + esc(st.me) + "</small></span>" + ic("right", "chev") + "</button>" : "";
     h += '<button class="mi" data-open>' + ic("folder") + '<span>Mở file<small>File cả tháng, hoặc file cập nhật đã trả do điều hành gửi</small></span></button>';
     if (ids.length > 1) h += '<div class="mh">Danh sách trên máy</div>' + ids.map(function (id) {
       var l = st.lists[id], lab = l.kind === "m" || l.kind === "mdv" ? "cả tháng " + (l.thang || "") : "ngày " + dm(l.ngay);
@@ -568,13 +568,13 @@
   function openAcc() {
     var l = L(), ro = st.role === "tdv", lists = Object.keys(st.lists).length, n = unsent();
     var unit = l ? (l.kind === "dv" || l.kind === "mdv" ? dvName(l.cn) : (l.kv || "")).replace(/^Kho DVTM\s*/i, "").replace(/\s*-\s*Hồ Chí Minh$/i, "") : "";
-    var rows = [["Mã người dùng", st.me], ["Vai trò", ro ? (st.rl || "Trưởng đơn vị") : "TVV (tư vấn viên)"]];
+    var rows = [["Mã người dùng", st.me], ["Vai trò", ro ? (st.rl || "GĐKV/NVKDĐB") : "TVV (tư vấn viên)"]];
     if (unit) rows.push([ro ? "Đơn vị" : "Khu vực", unit]);
     if (l) rows.push(["Danh sách đang mở", l.kind === "m" || l.kind === "mdv" ? "Cả tháng " + (l.thang || "") : "Ngày " + dm(l.ngay)]);
     rows.push(["Số liệu đến ngày", l ? dm(l.upd || l.ngay) : "Chưa có"]);
     if (!ro) rows.push(["Kết quả chưa gửi", n ? n + " khách" : "Không có"]);
     rows.push(["Mã PIN", st.pin ? "Đã lưu trên máy này" : "Chưa lưu"]);
-    $("accBody").innerHTML = '<div class="acchd"><span class="av3">' + esc(initials(st.myName || st.me)) + '</span><b>' + esc(st.myName || st.me) + "</b><small>" + esc(ro ? (st.rl || "Trưởng đơn vị") : "Tư vấn viên") + "</small></div>" +
+    $("accBody").innerHTML = '<div class="acchd"><span class="av3">' + esc(initials(st.myName || st.me)) + '</span><b>' + esc(st.myName || st.me) + "</b><small>" + esc(ro ? (st.rl || "GĐKV/NVKDĐB") : "Tư vấn viên") + "</small></div>" +
       '<div class="kv">' + rows.map(function (r) { return "<div><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("") + "</div>" +
       (!ro ? '<button class="mi" data-asend>' + ic("send") + "<span>Gửi kết quả<small>" + (n ? "Còn " + n + " kết quả chưa gửi" : "Đã gửi hết") + "</small></span></button>" : "") +
       '<button class="mi" data-ahelp>' + ic("help") + "<span>Hướng dẫn sử dụng</span></button>" +
@@ -678,7 +678,7 @@
   var sendThen = null;
   $("bSend").onclick = function () {
     var l = L(); if (!l) { toast("Chưa có danh sách"); return; }
-    if (l.kind === "dv" || l.kind === "mdv") { toast("Trưởng đơn vị chỉ xem, không gửi kết quả"); return; }
+    if (l.kind === "dv" || l.kind === "mdv") { toast("GĐKV, NVKDĐB chỉ xem, không gửi kết quả"); return; }
     if ((l.kind === "m" || l.items.length) && !Object.keys(l.res).length && !confirm("Chưa ghi kết quả khách nào. Vẫn gửi file?")) return;
     var rows = [["CNKD", "Ngày danh sách", "Thuê bao", "Mã HĐ", "Cách", "Kết quả", "Hẹn trả ngày", "Lý do", "Ghi chú", "Thời điểm ghi", "Rủi ro (%)", "Cước (đ)"]];
     if (l.kind === "m") rows = rows.concat(monthRows(l));
