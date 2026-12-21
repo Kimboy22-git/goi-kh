@@ -1,5 +1,5 @@
 /* Lưu app vào máy để chạy khi không có mạng. Đổi VERSION mỗi lần cập nhật app. */
-var VERSION = "goi-ftth-19";
+var VERSION = "goi-ftth-20";
 var FILES = ["./", "index.html", "app.js", "xlsx.full.min.js", "fflate.min.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {
