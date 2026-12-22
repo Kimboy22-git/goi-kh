@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-24";
+  var APPV = "goi-ftth-25";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -252,6 +252,81 @@
     out.est = Math.round(out.list.reduce(function (t, it) { return t + it.rr; }, 0) / 100);
     return out;
   }
+  /* ---------- 2026-12-22 user: tạm bỏ chia khách theo ngày; TVV thấy tình hình thu cước của mình và được cảnh báo khi đang chậm ----------
+     DAYMODE = true để bật lại danh sách theo ngày (code cũ vẫn giữ nguyên). */
+  var DAYMODE = false;
+  /* mốc % khách đã trả theo ngày trong tháng (kế hoạch điều hành: ngày 10/15/19/24 = 35/55/72/88%, cuối tháng 99,4%) */
+  var MOC = [[1, 0], [10, 35], [15, 55], [19, 72], [24, 88]], KPI_KH = 99.4, KPI_TIEN = 97;
+  function mocAt(M, T) {
+    var d = T - M.first + 1, end = M.last - M.first + 1, pts = MOC.concat([[end, KPI_KH]]);
+    if (d <= 1) return 0; if (d >= end) return KPI_KH;
+    for (var i = 1; i < pts.length; i++) if (d <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (d - a[0]) / (b[0] - a[0]); }
+    return KPI_KH;
+  }
+  function ymFirst(lab) { var m = /T(\d{1,2})\/(\d{4})/.exec(String(lab || "")); return m ? Math.round(Date.UTC(+m[2], +m[1] - 1, 1) / DAYMS) : -1; }
+  /* số liệu thu cước của một danh sách khách ở ngày T */
+  function perf(l, rows, T, useRes) {
+    var M = l.meta, P = { n: 0, pd: 0, m: 0, mpd: 0, soon: 0, soonM: 0, blk: 0, blkM: 0, lo: 0, chua: 0, lmN: 0, lmP: 0 };
+    /* số liệu đã trả chỉ đúng tới ngày của file (hoặc file cập nhật đã trả): so mốc và cùng kỳ tại ngày đó */
+    var dd0 = dnIso(l.upd || l.ngay), Tr = dd0 >= M.first && dd0 < T ? dd0 : T; P.Tr = Tr;
+    var hl = M.hl || [], lj = hl.length - 1, lf = ymFirst(hl[lj]), cut = lf >= 0 ? lf + (Tr - M.first) : -1;
+    rows.forEach(function (c) {
+      var o = stOf(l, c, T, useRes); P.n++; P.m += c[2];
+      if (o.paid) { P.pd++; P.mpd += c[2]; }
+      else {
+        if (c[3] >= T && c[3] - T <= 3) { P.soon++; P.soonM += c[2]; }
+        if (c[3] < T) { P.blk++; P.blkM += c[2]; }
+        if (o.st === "lo") P.lo++; if (o.st === "chua") P.chua++;
+      }
+      if (cut >= 0 && c[12]) { var x = String(c[12]).split(";")[lj]; if (x) { var q = x.split(","); if (q.length > 2) { P.lmN++; if (+q[0] !== 2 && +q[2] <= cut) P.lmP++; } } }
+    });
+    P.pct = P.n ? P.pd / P.n * 100 : 0; P.mpct = P.m ? P.mpd / P.m * 100 : 0;
+    P.tgt = mocAt(M, Math.min(Tr, M.last)); P.lm = P.lmN >= 10 ? P.lmP / P.lmN * 100 : null; P.lmLab = String(hl[lj] || "").replace(/\/\d{4}$/, "");
+    P.need = Math.max(0, Math.ceil(P.tgt / 100 * P.n - P.pd));
+    P.lv = P.pct >= P.tgt ? "ok" : P.tgt - P.pct <= 5 ? "wn" : "bad";
+    return P;
+  }
+  function pc(x) { return (Math.round(x * 10) / 10).toLocaleString("vi-VN") + "%"; }
+  /* khung cảnh báo: full = ở Tổng quan, gọn = đầu danh sách */
+  function perfHtml(P, T, full, who) {
+    var t = P.lv === "ok" ? "Đang đạt tiến độ" : P.lv === "wn" ? "Đang chậm so với mốc" : "Đang kém, cần đi thu ngay";
+    var msg = P.lv === "ok" ? "Đã trả " + pc(P.pct) + ", mốc " + (P.Tr < T ? "ngày " + ds(P.Tr) : "hôm nay") + " " + pc(P.tgt) + ". Giữ nhịp, xử lý tiếp khách sắp đến ngày chặn."
+      : (who || "Bạn") + " cần thu thêm <b>" + fmt(P.need) + " khách</b> để đạt mốc " + (P.Tr < T ? "ngày " + ds(P.Tr) : "hôm nay") + " (" + pc(P.tgt) + "). Hiện mới " + pc(P.pct) + ".";
+    var h = '<div class="pf ' + P.lv + '"><div class="pft">' + ic(P.lv === "ok" ? "okc" : "alert") + "<b>" + t + "</b></div><div class=\"pfm\">" + msg + "</div>";
+    var al = [];
+    if (P.lo) al.push("<b>" + fmt(P.lo) + "</b> khách lỡ hẹn trả");
+    if (P.soon) al.push("<b>" + fmt(P.soon) + "</b> khách bị chặn trong 3 ngày tới (" + money(P.soonM) + ")");
+    if (P.blk) al.push("<b>" + fmt(P.blk) + "</b> khách đã qua ngày chặn vẫn còn nợ (" + money(P.blkM) + ")");
+    if (al.length) h += '<ul class="pfl">' + al.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    if (full) {
+      h += '<div class="pfb"><div><span>Khách đã trả</span><b>' + pc(P.pct) + "</b><small>" + fmt(P.pd) + "/" + fmt(P.n) + '</small></div><div><span>Mốc ' + (P.Tr < T ? "ngày " + ds(P.Tr) : "hôm nay") + '</span><b>' + pc(P.tgt) + "</b><small>cuối tháng " + pc(KPI_KH) + '</small></div><div><span>Tiền đã thu</span><b>' + pc(P.mpct) + "</b><small>mục tiêu " + pc(KPI_TIEN) + "</small></div></div>";
+      h += '<div class="bar2"><i style="width:' + Math.min(100, P.pct) + '%"></i><em style="left:' + Math.min(100, P.tgt) + '%"></em></div>';
+      if (P.Tr < T) h += '<div class="pfm" style="margin-top:6px;color:var(--muted)">Số liệu đã trả đến ngày ' + ds(P.Tr) + '. Khách TVV ghi "Đã trả rồi" được tính là đã trả.</div>';
+      if (P.lm != null) h += '<div class="pfm" style="margin-top:6px">Cùng kỳ ' + esc(P.lmLab) + ": " + pc(P.lm) + " khách đã trả. " + (P.pct >= P.lm ? "Tháng này đang tốt hơn." : "Tháng này đang <b>chậm hơn " + pc(P.lm - P.pct) + "</b>.") + "</div>";
+    }
+    return h + "</div>";
+  }
+  /* danh sách chung: mọi khách còn nợ, xếp theo độ gấp */
+  function allList(l, rows, T) {
+    var M = l.meta, out = [], wait = 0;
+    rows.forEach(function (c, idx) {
+      var o = stOf(l, c, T, true); if (o.paid || o.st === "kt") return;
+      var C = c[3], s = M.seg[c[4]], g, ly, A = (l.res || {})[o.k], today = resOn(A, T);
+      var dd = C - T;
+      var dl = dd > 1 ? "Còn " + dd + " ngày đến ngày chặn" : dd === 1 ? "Mai là ngày chặn" : dd === 0 ? "Hôm nay là ngày chặn" : "Đã qua ngày chặn " + (-dd) + " ngày";
+      if (o.st === "lo") { g = 0; ly = "Lỡ hẹn trả ngày " + ds(o.hen) + " · " + dl; }
+      else if (o.st === "hen" && !today) { if (o.hen > C && dd >= 0) { g = 1; ly = "Hẹn " + ds(o.hen) + " là sau ngày chặn: nhắc trả trước chặn"; } else { g = 5; ly = "Đã hẹn trả ngày " + ds(o.hen) + " · " + dl; wait++; } }
+      else if (dd >= 0 && dd <= 3) { g = 1; ly = dl + ", còn nợ"; }
+      else if (dd < 0) { g = 2; ly = dl + ", còn nợ"; }
+      else { g = 3; ly = dl; }
+      if (o.st === "kn" && g !== 0) ly += " · lần trước không nghe máy";
+      if (o.st === "chua" && g !== 5) ly += " · chưa liên hệ";
+      var rr = riskOf(M, s, C, c[5], Math.max(T, M.first));
+      out.push({ i: idx, c: c, k: o.k, how: "goi", ly: ly, pri: 0, rr: rr, g: g });
+    });
+    out.sort(function (a, b) { return a.g - b.g || (a.g === 3 ? a.c[3] - b.c[3] : 0) || b.rr - a.rr || b.c[2] - a.c[2]; });
+    return { list: out, wait: wait };
+  }
   function money(v) { return v >= 1e9 ? (v / 1e9).toFixed(2).replace(".", ",") + " tỷ đ" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",") + " tr đ" : fmt(v) + " đ"; }
   function adapt(l, it) {
     var M = l.meta, c = it.c;
@@ -280,12 +355,13 @@
     h += followHtml(l, rows, T, useRes);
     if (useRes) h += myResHtml(l, rows, T);
     var start = Math.max(T + 1, M.first), cal = [];
+    if (!DAYMODE) start = M.last + 1;
     for (var d = start; d <= M.last; d++) {
       if (isOff(M, d)) continue;
       var D = dayList(l, rows, d, useRes, false);
       cal.push('<button data-pv="' + d + '"' + (D.list.length ? "" : " disabled") + '><span>' + wd(d) + " " + ds(d) + "</span><span>" + (D.list.length ? "khoảng <b>" + D.est + "</b> khách" : "không có lịch") + "</span></button>");
     }
-    h += '<div class="days"><h3>Các ngày tới</h3><div class="meta" style="margin:-2px 0 4px">Số khách ước tính cần liên hệ vào ngày đó. Một khách có thể được liên hệ 2 đến 3 lần trong tháng (liên hệ sớm, sát ngày chặn, chốt cuối tháng), nên cộng các ngày sẽ lớn hơn số khách còn nợ. Bấm vào ngày để xem.</div>' + (cal.join("") || '<div class="meta">Đã hết tháng ' + esc(l.thang || "") + ".</div>") + "</div>";
+    if (DAYMODE) h += '<div class="days"><h3>Các ngày tới</h3><div class="meta" style="margin:-2px 0 4px">Số khách ước tính cần liên hệ vào ngày đó. Một khách có thể được liên hệ 2 đến 3 lần trong tháng (liên hệ sớm, sát ngày chặn, chốt cuối tháng), nên cộng các ngày sẽ lớn hơn số khách còn nợ. Bấm vào ngày để xem.</div>' + (cal.join("") || '<div class="meta">Đã hết tháng ' + esc(l.thang || "") + ".</div>") + "</div>";
     h += '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật đã trả ngày " + esc(dm(l.upd)) : "") + (useRes ? ". Khách bạn ghi \"Đã trả rồi\" cũng tính là đã trả." : ".") + "</div>";
     return h;
   }
@@ -429,6 +505,7 @@
       (its.length ? its.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Ngày này không có khách đến lịch.</div>');
   }
   function renderMonth(l) {
+    if (!DAYMODE) return renderMonth2(l);
     var T = todayN(), M = l.meta;
     bar("tvv");
     var D = dayList(l, l.c, T, true, true), items = D.list.map(function (it) { return adapt(l, it); });
@@ -456,6 +533,31 @@
     });
     $("main").innerHTML = h; bindList();
   }
+  /* chế độ không chia ngày: một danh sách mọi khách còn nợ + tình hình thu cước */
+  function renderMonth2(l) {
+    var T = todayN(), M = l.meta; bar("tvv");
+    var P = perf(l, l.c, T, true);
+    $("title").textContent = l.ten || l.cn;
+    $("sub").innerHTML = "Đã trả <b>" + pc(P.pct) + "</b> · còn <b>" + fmt(P.n - P.pd) + "</b> khách nợ";
+    $("pg").style.width = Math.min(100, P.pct) + "%";
+    var h = "";
+    if (T > M.last) h += '<div class="warnb">Đã hết tháng ' + esc(l.thang || "") + ". Hãy mở file của tháng mới (mục Thêm, chọn Mở file).</div>";
+    if (tab === "tq") {
+      if (br) { $("main").innerHTML = brHtml(l, l.c, T, true); bindBr(l, l.c, T, true); badge(0); return; }
+      $("main").innerHTML = h + perfHtml(P, T, true) + overviewHtml(l, l.c, T, true); bindOverview(l, l.c, T, true); return;
+    }
+    var D = allList(l, l.c, T), items = D.list.map(function (it) { var a = adapt(l, it); a.g = it.g; return a; });
+    VIEW = items;
+    var all = items.map(function (it, i) { return { it: it, i: i, r: resOn(l.res[it.k], T) }; });
+    var pend = all.filter(function (x) { return !x.r; }), dn = all.filter(function (x) { return x.r; });
+    badge(pend.filter(function (x) { return x.it.g < 5; }).length);
+    h += perfHtml(P, T, false);
+    var GN = ["Lỡ hẹn trả", "Sắp đến ngày chặn (3 ngày tới)", "Đã qua ngày chặn, còn nợ", "Còn nợ, chưa đến ngày chặn", "", "Đã hẹn trả, đang chờ"], lastG = -1;
+    if (!pend.length) h += '<div class="empty"><div class="eic ok">' + ic("okc") + '</div><b style="color:var(--ink);font-size:17px">Không còn khách nợ cần xử lý</b><button class="big" data-send>Gửi kết quả</button></div>';
+    h += pend.map(function (x, k) { var hd = ""; if (x.it.g !== lastG) { lastG = x.it.g; hd = '<div class="gh">' + GN[x.it.g] + " · " + pend.filter(function (y) { return y.it.g === x.it.g; }).length + " khách</div>"; } return hd + cardHtml(x.it, x.i, k + 1, null); }).join("");
+    if (dn.length) h += '<details class="donebox"' + (doneOpen ? " open" : "") + '><summary><span>' + ic("check") + " Đã liên hệ hôm nay: " + dn.length + " khách</span>" + ic("down", "chev") + "</summary>" + dn.map(function (x, k) { return cardHtml(x.it, x.i, k + 1, x.r); }).join("") + "</details>";
+    $("main").innerHTML = h; bindList();
+  }
   /* danh sách hôm nay: khách chưa liên hệ ở trên, khách đã xong gom vào 1 mục bấm để xem */
   var doneOpen = false;
   function listHtml(pend, dn, K, total, wait, nextTxt) {
@@ -475,7 +577,15 @@
   function renderMdv(l) {
     var T = todayN(); bar("view"); $("pg").style.width = "0";
     if (dvSel != null && l.cns[dvSel]) {
-      var c = l.cns[dvSel], D = dayList(l, c.c, T, false, false);
+      var c = l.cns[dvSel], D = DAYMODE ? dayList(l, c.c, T, false, false) : null;
+      if (!DAYMODE) {
+        var Pc = perf(l, c.c, T, false);
+        $("title").textContent = c.ten || c.cn; $("sub").innerHTML = "Đã trả <b>" + pc(Pc.pct) + "</b> · còn " + fmt(Pc.n - Pc.pd) + " khách nợ · chỉ xem";
+        if (br) { $("main").innerHTML = brHtml(l, c.c, T, false); bindBr(l, c.c, T, false); return; }
+        $("main").innerHTML = '<button class="ghost" id="dvBack" style="margin-top:6px">' + ic("back") + " Các CNKD của đơn vị</button>" + perfHtml(Pc, T, true, "CNKD này") + overviewHtml(l, c.c, T, false);
+        $("dvBack").onclick = function () { dvSel = null; br = null; render(); window.scrollTo(0, 0); };
+        bindOverview(l, c.c, T, false); return;
+      }
       $("title").textContent = c.ten || c.cn;
       $("sub").textContent = wd(T) + " " + ds(T) + " · " + D.list.length + " khách cần liên hệ · chỉ xem";
       var h = '<button class="ghost" id="dvBack" style="margin-top:6px">' + ic("back") + ' Các CNKD của đơn vị</button><div class="seg2"><button data-dt="hn" class="' + (dvTab === "hn" ? "on" : "") + '">Hôm nay</button><button data-dt="tq" class="' + (dvTab === "tq" ? "on" : "") + '">Tổng quan</button></div>';
@@ -494,6 +604,21 @@
       var allR = [], cnOf = new Map(); l.cns.forEach(function (c) { c.c.forEach(function (r) { allR.push(r); cnOf.set(r, c.ten || c.cn); }); });
       $("title").textContent = l.ten || dvName(l.cn); $("sub").textContent = "Thuê bao của cả đơn vị · chỉ xem";
       $("main").innerHTML = brHtml(l, allR, T, false, cnOf); bindBr(l, allR, T, false, cnOf); $("brBack").innerHTML = ic("back") + " Các CNKD của đơn vị"; return;
+    }
+    if (!DAYMODE) {
+      var allR = [], PS = l.cns.map(function (c, i) { c.c.forEach(function (r) { allR.push(r); }); var q = perf(l, c.c, T, false); q.i = i; q.c = c; return q; });
+      var PU = perf(l, allR, T, false), nb = PS.filter(function (q) { return q.lv !== "ok"; }).length;
+      PS.sort(function (a, b) { return (a.pct - a.tgt) - (b.pct - b.tgt); });
+      $("title").textContent = l.ten || dvName(l.cn);
+      $("sub").textContent = (l.rl ? l.rl + " · " : "") + dvName(l.cn) + " · " + l.cns.length + " CNKD";
+      $("main").innerHTML = perfHtml(PU, T, true, "Đơn vị") +
+        '<button class="ghost" data-br="owe">' + ic("list") + " Xem danh sách thuê bao của đơn vị</button>" +
+        '<div class="days"><h3>CNKD theo tiến độ thu (kém nhất ở trên)</h3><div class="meta" style="margin:-2px 0 6px">' + (nb ? "<b style=\"color:var(--red)\">" + nb + " CNKD</b> đang dưới mốc " + (PU.Tr < T ? "ngày " + ds(PU.Tr) : "hôm nay") + " (" + pc(PU.tgt) + ")." : "Mọi CNKD đều đạt mốc.") + '</div><div class="grp">' +
+        PS.map(function (q) { return '<button data-cn="' + q.i + '"><span><b class="gn">' + esc(q.c.ten || q.c.cn) + "</b><small>Còn " + fmt(q.n - q.pd) + " khách nợ" + (q.soon ? " · " + q.soon + " sắp chặn" : "") + (q.blk ? " · " + q.blk + " đã qua chặn" : "") + '</small></span><span class="gu"><em class="st ' + (q.lv === "ok" ? "ok" : q.lv === "wn" ? "wn" : "bad") + '">' + pc(q.pct) + "</em><small>" + (q.lv === "ok" ? "đạt mốc" : "thiếu " + fmt(q.need) + " khách") + "</small></span>" + ic("right", "chv") + "</button>"; }).join("") + "</div></div>" +
+        '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". Mốc theo ngày lấy từ kế hoạch thu: ngày 10 là 35%, ngày 15 là 55%, ngày 19 là 72%, ngày 24 là 88%, cuối tháng 99,4%.</div>";
+      document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); dvTab = "tq"; mPrev = null; br = null; render(); window.scrollTo(0, 0); }; });
+      document.querySelectorAll("[data-br]").forEach(function (b) { b.onclick = function () { openBr({ f: b.getAttribute("data-br") }); }; });
+      return;
     }
     var tg = 0, tt = 0, tp = 0;
     var rowsH = l.cns.map(function (c, i) {
