@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-27";
+  var APPV = "goi-ftth-28";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -270,13 +270,13 @@
   function updDays(l) { var h = {}; (l.updH || []).forEach(function (x) { h[x] = 1; }); if (l.ngay) h[l.ngay] = 1; Object.keys(l.paid || {}).forEach(function (k) { h[l.paid[k]] = 1; }); return Object.keys(h).sort(); }
   /* số liệu thu cước của một danh sách khách ở ngày T (theo số liệu chính thức: file tháng + file cập nhật đã trả) */
   function perf(l, rows, T, useRes) {
-    var M = l.meta, P = { n: 0, lk: 0, tn: 0, self: 0, m: 0, mOwe: 0, soon: 0, soonM: 0, blk: 0, blkM: 0, lo: 0, chua: 0, lmN: 0, lmP: 0 };
+    var hdS = {}, M = l.meta, P = { n: 0, lk: 0, tn: 0, self: 0, m: 0, mOwe: 0, soon: 0, soonM: 0, blk: 0, blkM: 0, lo: 0, chua: 0, lmN: 0, lmP: 0 };
     var Dd = dnIso(l.upd || l.ngay); if (!(Dd >= M.first)) Dd = M.first - 1; P.Dd = Dd;
     var ud = updDays(l), up = l.upd || l.ngay, pi = ud.indexOf(up), prev = pi > 0 ? dnIso(ud[pi - 1]) : -1;
     P.tnOk = !!l.upd && prev === Dd - 1; /* TN chỉ đúng khi có số liệu của ngày liền trước */
     var hl = M.hl || [], lj = hl.length - 1, lf = ymFirst(hl[lj]), cut = lf >= 0 ? lf + (Dd - M.first) : -1;
     rows.forEach(function (c) {
-      var k = kOf(c), off = paidOf(l, c, k), o = stOf(l, c, T, useRes); P.n++; P.m += c[2];
+      var k = kOf(c), off = paidOf(l, c, k), o = stOf(l, c, T, useRes); P.n++; P.m += c[2]; if (c[1]) hdS[String(c[1]).replace(/[,\s]/g, "")] = 1;
       if (off) { P.lk++; if (l.upd && l.paid && l.paid[k] === l.upd) P.tn++; }
       else {
         if (o.paid) P.self++;
@@ -285,6 +285,7 @@
       }
       if (cut >= 0 && c[12]) { var x = String(c[12]).split(";")[lj]; if (x) { var q = x.split(","); if (q.length > 2) { P.lmN++; if (+q[0] !== 2 && +q[2] <= cut) P.lmP++; } } }
     });
+    P.nHd = Object.keys(hdS).length;
     P.pct = P.n ? P.lk / P.n * 100 : 0; P.lm = P.lmN >= 10 ? P.lmP / P.lmN * 100 : null; P.lmLab = String(hl[lj] || "").replace(/\/\d{4}$/, "");
     /* kế hoạch ngày trước (ngày lũy kế) */
     if (Dd >= M.first && Dd <= M.last) {
@@ -319,9 +320,9 @@
     if (P.soon) al.push("<b>" + fmt(P.soon) + "</b> khách bị chặn trong 3 ngày tới (" + money(P.soonM) + ")");
     if (al.length) h += '<ul class="pfl">' + al.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
     if (full) {
-      h += '<div class="pfb"><div><span>Lũy kế đã thu</span><b>' + fmt(P.lk) + "</b><small>/" + fmt(P.n) + " TB · " + pc(P.pct) + '</small></div><div><span>Mốc đến ' + ds(kt.end) + "</span><b>" + fmt(P.mocN) + "</b><small>" + Math.round(kt.moc * 100) + "% × KPI 99,4%</small></div><div><span>" + (P.kht != null ? "KH hôm nay" : "Còn thiếu") + "</span><b>" + fmt(P.kht != null ? P.kht : P.thieu) + "</b><small>thuê bao</small></div></div>";
+      h += '<div class="pfb"><div><span>Đầu kỳ</span><b>' + fmt(P.n) + "</b><small>thuê bao" + (P.nHd && P.nHd !== P.n ? " · " + fmt(P.nHd) + " HĐ" : "") + '</small></div><div><span>Lũy kế đã thu</span><b>' + fmt(P.lk) + "</b><small>" + pc(P.pct) + " đầu kỳ</small></div>"; h += '<div><span>Còn nợ</span><b>' + fmt(P.n - P.lk) + "</b><small>" + money(P.mOwe) + '</small></div><div><span>Mốc đến ' + ds(kt.end) + "</span><b>" + fmt(P.mocN) + "</b><small>" + Math.round(kt.moc * 100) + "% × KPI 99,4%</small></div><div><span>" + (P.kht != null ? "KH hôm nay" : "Còn thiếu") + "</span><b>" + fmt(P.kht != null ? P.kht : P.thieu) + "</b><small>thuê bao</small></div></div>";
       h += '<div class="bar2"><i style="width:' + Math.min(100, P.pct) + '%"></i><em style="left:' + Math.min(100, P.mocN / Math.max(1, P.n) * 100) + '%"></em></div>';
-      h += '<div class="pfm" style="margin-top:6px;color:var(--muted)">Số liệu lũy kế đến ngày ' + ds(P.Dd) + "." + (P.tnOk ? " Thu trong ngày " + ds(P.Dd) + ": " + fmt(P.tn) + " thuê bao." : " Chưa chấm được kế hoạch ngày trước vì cần file cập nhật đã trả của 2 ngày liền nhau.") + (P.self ? " Ngoài ra có " + fmt(P.self) + ' khách TVV ghi "Đã trả rồi", chờ số liệu xác nhận.' : "") + " Tiền còn nợ: " + money(P.mOwe) + ".</div>";
+      h += '<div class="pfm" style="margin-top:6px;color:var(--muted)">Số liệu lũy kế đến ngày ' + ds(P.Dd) + "." + (P.tnOk ? " Thu trong ngày " + ds(P.Dd) + ": " + fmt(P.tn) + " thuê bao." : " Chưa chấm được kế hoạch ngày trước vì cần file cập nhật đã trả của 2 ngày liền nhau.") + (P.self ? " Ngoài ra có " + fmt(P.self) + ' khách TVV ghi "Đã trả rồi", chờ số liệu xác nhận.' : "") + "</div>";
       if (P.lm != null) h += '<div class="pfm" style="margin-top:6px">Cùng kỳ ' + esc(P.lmLab) + ": " + pc(P.lm) + " thuê bao đã trả. " + (P.pct >= P.lm ? "Tháng này đang tốt hơn." : "Tháng này đang <b>chậm hơn " + pc(P.lm - P.pct) + "</b>.") + "</div>";
     }
     return h + "</div>";
@@ -370,7 +371,7 @@
       g.n++; if (p) pd++; else { g.u++; owe += c[2]; }
     });
     var h = '<div class="qwrap">' + ic("search") + '<input id="qIn" class="qin" placeholder="Tìm số thuê bao, mã HĐ hoặc số điện thoại" value="' + esc(qText) + '"><div id="qOut"></div></div>';
-    h += '<div class="ov"><button class="kp" data-br="all"><b>' + fmt(tot) + '</b><span>Thuê bao</span></button><button class="kp" data-br="paid"><b>' + (tot ? Math.round(pd / tot * 100) : 0) + '%</b><span>Đã trả (' + fmt(pd) + ')</span></button><button class="kp" data-br="owe"><b>' + fmt(tot - pd) + '</b><span>Còn nợ</span><small>' + money(owe) + "</small></button></div>";
+    h += '<div class="ov"><button class="kp" data-br="all"><b>' + fmt(tot) + '</b><span>Đầu kỳ (thuê bao)</span></button><button class="kp" data-br="paid"><b>' + (tot ? Math.round(pd / tot * 100) : 0) + '%</b><span>Đã trả (' + fmt(pd) + ')</span></button><button class="kp" data-br="owe"><b>' + fmt(tot - pd) + '</b><span>Còn nợ</span><small>' + money(owe) + "</small></button></div>";
     h += '<div class="days"><h3>Nhóm khách</h3><div class="meta" style="margin:-2px 0 6px">Bấm vào một nhóm để xem danh sách thuê bao.</div><div class="grp">' + M.seg.filter(function (s) { return seg[s].n; }).map(function (s) {
       return '<button data-seg="' + esc(s) + '"><span><b class="gn">' + esc(M.segName[s]) + '</b><small>' + fmt(seg[s].n) + " thuê bao · đã trả " + (seg[s].n ? Math.round((seg[s].n - seg[s].u) / seg[s].n * 100) : 0) + '%</small></span><span class="gu"><b>' + fmt(seg[s].u) + "</b><small>còn nợ</small></span>" + ic("right", "chv") + "</button>"; }).join("") + "</div></div>";
     h += followHtml(l, rows, T, useRes);
@@ -559,7 +560,7 @@
     var T = todayN(), M = l.meta; bar("tvv");
     var P = perf(l, l.c, T, true);
     $("title").textContent = l.ten || l.cn;
-    $("sub").innerHTML = "Đã thu <b>" + pc(P.pct) + "</b> · còn <b>" + fmt(P.n - P.lk - P.self) + "</b> khách nợ";
+    $("sub").innerHTML = "Đầu kỳ <b>" + fmt(P.n) + "</b> · đã thu <b>" + pc(P.pct) + "</b> · nợ <b>" + fmt(P.n - P.lk - P.self) + "</b>";
     $("pg").style.width = Math.min(100, P.pct) + "%";
     var h = "";
     if (T > M.last) h += '<div class="warnb">Đã hết tháng ' + esc(l.thang || "") + ". Hãy mở file của tháng mới (mục Thêm, chọn Mở file).</div>";
@@ -601,7 +602,7 @@
       var c = l.cns[dvSel], D = DAYMODE ? dayList(l, c.c, T, false, false) : null;
       if (!DAYMODE) {
         var Pc = perf(l, c.c, T, false);
-        $("title").textContent = c.ten || c.cn; $("sub").innerHTML = "Đã thu <b>" + pc(Pc.pct) + "</b> · còn " + fmt(Pc.n - Pc.lk) + " khách nợ · chỉ xem";
+        $("title").textContent = c.ten || c.cn; $("sub").innerHTML = "Đầu kỳ <b>" + fmt(Pc.n) + "</b> TB · đã thu <b>" + pc(Pc.pct) + "</b> · còn nợ " + fmt(Pc.n - Pc.lk) + " · chỉ xem";
         if (br) { $("main").innerHTML = brHtml(l, c.c, T, false); bindBr(l, c.c, T, false); return; }
         $("main").innerHTML = '<button class="ghost" id="dvBack" style="margin-top:6px">' + ic("back") + " Các CNKD của đơn vị</button>" + perfHtml(Pc, T, true, "CNKD này") + overviewHtml(l, c.c, T, false);
         $("dvBack").onclick = function () { dvSel = null; br = null; render(); window.scrollTo(0, 0); };
@@ -635,7 +636,7 @@
       $("main").innerHTML = perfHtml(PU, T, true, "Đơn vị") +
         '<button class="ghost" data-br="owe">' + ic("list") + " Xem danh sách thuê bao của đơn vị</button>" +
         '<div class="days"><h3>CNKD theo tiến độ thu (kém nhất ở trên)</h3><div class="meta" style="margin:-2px 0 6px">' + (nb ? "<b style=\"color:var(--red)\">" + nb + " CNKD</b> chưa đạt (" + Math.round(PU.kt.moc * 100) + "% KPI đến hết ngày " + ds(PU.kt.end) + ")." : "Mọi CNKD đều đạt.") + '</div><div class="grp">' +
-        PS.map(function (q) { return '<button data-cn="' + q.i + '"><span><b class="gn">' + esc(q.c.ten || q.c.cn) + "</b><small>Còn " + fmt(q.n - q.lk) + " khách nợ" + (q.soon ? " · " + q.soon + " sắp chặn" : "") + (q.blk ? " · " + q.blk + " đã qua chặn" : "") + '</small></span><span class="gu"><em class="st ' + (q.lv === "ok" ? "ok" : q.lv === "wn" ? "wn" : "bad") + '">' + pc(q.pct) + "</em><small>" + (q.thieu <= 0 ? "đạt mốc" : "thiếu " + fmt(q.thieu) + " TB" + (q.kht != null ? " · hôm nay " + fmt(q.kht) : "") + (q.kqd ? " · " + ds(q.Dd) + " " + q.kqd.toLowerCase() : "")) + "</small></span>" + ic("right", "chv") + "</button>"; }).join("") + "</div></div>" +
+        PS.map(function (q) { return '<button data-cn="' + q.i + '"><span><b class="gn">' + esc(q.c.ten || q.c.cn) + "</b><small>Đầu kỳ " + fmt(q.n) + " TB · còn nợ " + fmt(q.n - q.lk) + (q.soon ? " · " + q.soon + " sắp chặn" : "") + (q.blk ? " · " + q.blk + " đã qua chặn" : "") + '</small></span><span class="gu"><em class="st ' + (q.lv === "ok" ? "ok" : q.lv === "wn" ? "wn" : "bad") + '">' + pc(q.pct) + "</em><small>" + (q.thieu <= 0 ? "đạt mốc" : "thiếu " + fmt(q.thieu) + " TB" + (q.kht != null ? " · hôm nay " + fmt(q.kht) : "") + (q.kqd ? " · " + ds(q.Dd) + " " + q.kqd.toLowerCase() : "")) + "</small></span>" + ic("right", "chv") + "</button>"; }).join("") + "</div></div>" +
         '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". Kế hoạch ngày: KPI FTTH 99,4% theo thuê bao; mốc đến hết ngày 15 là 55%, ngày 20 là 80%, ngày 25 là 95%, cuối tháng 100% của KPI; phần thiếu dồn sang các ngày sau.</div>";
       document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); dvTab = "tq"; mPrev = null; br = null; render(); window.scrollTo(0, 0); }; });
       document.querySelectorAll("[data-br]").forEach(function (b) { b.onclick = function () { openBr({ f: b.getAttribute("data-br") }); }; });
@@ -650,7 +651,7 @@
     });
     $("title").textContent = l.ten || dvName(l.cn);
     $("sub").textContent = (l.rl ? l.rl + " · " : "") + dvName(l.cn) + " · " + l.cns.length + " CNKD";
-    $("main").innerHTML = '<div class="ov"><button class="kp" data-br="all"><b>' + fmt(tt) + '</b><span>Thuê bao</span></button><button class="kp" data-br="paid"><b>' + (tt ? Math.round(tp / tt * 100) : 0) + '%</b><span>Đã trả</span></button><button class="kp" data-br="owe"><b>' + fmt(tt - tp) + '</b><span>Còn nợ</span></button></div>' +
+    $("main").innerHTML = '<div class="ov"><button class="kp" data-br="all"><b>' + fmt(tt) + '</b><span>Đầu kỳ (thuê bao)</span></button><button class="kp" data-br="paid"><b>' + (tt ? Math.round(tp / tt * 100) : 0) + '%</b><span>Đã trả</span></button><button class="kp" data-br="owe"><b>' + fmt(tt - tp) + '</b><span>Còn nợ</span></button></div>' +
       '<button class="ghost" data-br="owe">' + ic("list") + " Xem danh sách thuê bao của đơn vị</button>" +
       '<div class="days"><h3>' + wd(T) + " " + ds(T) + ": " + fmt(tg) + " khách cần liên hệ (chỉ xem)</h3>" + rowsH.join("") + "</div>" +
       '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". GĐKV và NVKDĐB không thấy kết quả TVV ghi, nên danh sách là theo lịch.</div>";
