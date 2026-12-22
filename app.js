@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-26";
+  var APPV = "goi-ftth-27";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -314,9 +314,9 @@
     if (P.kqd) msg.push("Ngày " + ds(P.Dd) + ": " + (P.kqd === "Đạt mốc" ? "đã đủ mốc từ trước" : "kế hoạch " + fmt(P.khd) + ", thu " + fmt(P.tn) + " (" + pc(P.thd) + ")") + " → <b>" + P.kqd + "</b>.");
     var h = '<div class="pf ' + P.lv + '"><div class="pft">' + ic(P.lv === "ok" ? "okc" : "alert") + "<b>" + t + "</b></div><div class=\"pfm\">" + msg.join("<br>") + "</div>";
     var al = [];
+    if (P.blk) al.push("<b>" + fmt(P.blk) + "</b> khách đã qua ngày chặn vẫn còn nợ (" + money(P.blkM) + "): xử lý trước");
     if (P.lo) al.push("<b>" + fmt(P.lo) + "</b> khách lỡ hẹn trả");
     if (P.soon) al.push("<b>" + fmt(P.soon) + "</b> khách bị chặn trong 3 ngày tới (" + money(P.soonM) + ")");
-    if (P.blk) al.push("<b>" + fmt(P.blk) + "</b> khách đã qua ngày chặn vẫn còn nợ (" + money(P.blkM) + ")");
     if (al.length) h += '<ul class="pfl">' + al.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
     if (full) {
       h += '<div class="pfb"><div><span>Lũy kế đã thu</span><b>' + fmt(P.lk) + "</b><small>/" + fmt(P.n) + " TB · " + pc(P.pct) + '</small></div><div><span>Mốc đến ' + ds(kt.end) + "</span><b>" + fmt(P.mocN) + "</b><small>" + Math.round(kt.moc * 100) + "% × KPI 99,4%</small></div><div><span>" + (P.kht != null ? "KH hôm nay" : "Còn thiếu") + "</span><b>" + fmt(P.kht != null ? P.kht : P.thieu) + "</b><small>thuê bao</small></div></div>";
@@ -334,17 +334,18 @@
       var C = c[3], s = M.seg[c[4]], g, ly, A = (l.res || {})[o.k], today = resOn(A, T);
       var dd = C - T;
       var dl = dd > 1 ? "Còn " + dd + " ngày đến ngày chặn" : dd === 1 ? "Mai là ngày chặn" : dd === 0 ? "Hôm nay là ngày chặn" : "Đã qua ngày chặn " + (-dd) + " ngày";
-      if (o.st === "lo") { g = 0; ly = "Lỡ hẹn trả ngày " + ds(o.hen) + " · " + dl; }
-      else if (o.st === "hen" && !today) { if (o.hen > C && dd >= 0) { g = 1; ly = "Hẹn " + ds(o.hen) + " là sau ngày chặn: nhắc trả trước chặn"; } else { g = 5; ly = "Đã hẹn trả ngày " + ds(o.hen) + " · " + dl; wait++; } }
-      else if (dd >= 0 && dd <= 3) { g = 1; ly = dl + ", còn nợ"; }
-      else if (dd < 0) { g = 2; ly = dl + ", còn nợ"; }
+      /* 2026-12-22 user: khách đã qua ngày chặn mà còn nợ phải được ưu tiên trước nhất */
+      if (dd < 0 && !(o.st === "hen" && !today)) { g = 0; ly = dl + ", còn nợ" + (o.st === "lo" ? " · lỡ hẹn " + ds(o.hen) : ""); }
+      else if (o.st === "lo") { g = 1; ly = "Lỡ hẹn trả ngày " + ds(o.hen) + " · " + dl; }
+      else if (o.st === "hen" && !today) { if (o.hen > C && dd >= 0) { g = 2; ly = "Hẹn " + ds(o.hen) + " là sau ngày chặn: nhắc trả trước chặn"; } else { g = 5; ly = "Đã hẹn trả ngày " + ds(o.hen) + " · " + dl; wait++; } }
+      else if (dd >= 0 && dd <= 3) { g = 2; ly = dl + ", còn nợ"; }
       else { g = 3; ly = dl; }
-      if (o.st === "kn" && g !== 0) ly += " · lần trước không nghe máy";
+      if (o.st === "kn" && g !== 1) ly += " · lần trước không nghe máy";
       if (o.st === "chua" && g !== 5) ly += " · chưa liên hệ";
       var rr = riskOf(M, s, C, c[5], Math.max(T, M.first));
       out.push({ i: idx, c: c, k: o.k, how: "goi", ly: ly, pri: 0, rr: rr, g: g });
     });
-    out.sort(function (a, b) { return a.g - b.g || (a.g === 3 ? a.c[3] - b.c[3] : 0) || b.rr - a.rr || b.c[2] - a.c[2]; });
+    out.sort(function (a, b) { return a.g - b.g || (a.g === 0 ? a.c[3] - b.c[3] : 0) || (a.g === 3 ? a.c[3] - b.c[3] : 0) || b.rr - a.rr || b.c[2] - a.c[2]; });
     return { list: out, wait: wait };
   }
   function money(v) { return v >= 1e9 ? (v / 1e9).toFixed(2).replace(".", ",") + " tỷ đ" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",") + " tr đ" : fmt(v) + " đ"; }
@@ -407,14 +408,14 @@
     document.querySelectorAll("[data-seg]").forEach(function (b) { b.onclick = function () { openBr({ f: "all", seg: b.getAttribute("data-seg") }); }; });
   }
   /* ---------- danh sách thuê bao: lọc theo nhóm, trạng thái, sắp xếp, tìm ---------- */
-  var BF = { all: "Tất cả", owe: "Còn nợ", paid: "Đã trả", soon: "Sắp đến ngày chặn", hen: "Đã hẹn trả", lo: "Lỡ hẹn", kn: "Không nghe máy", chua: "Chưa liên hệ", kt: "Cần kiểm tra" };
+  var BF = { all: "Tất cả", owe: "Còn nợ", blk: "Đã qua ngày chặn", paid: "Đã trả", soon: "Sắp đến ngày chặn", hen: "Đã hẹn trả", lo: "Lỡ hẹn", kn: "Không nghe máy", chua: "Chưa liên hệ", kt: "Cần kiểm tra" };
   var BF_RES = { hen: 1, lo: 1, kn: 1, chua: 1, kt: 1 };
   var BS = { uu: "Ưu tiên", tien: "Tiền nhiều nhất", chan: "Ngày chặn sớm nhất", tb: "Số thuê bao" };
   function openBr(o) { br = Object.assign({ f: "all", seg: "", sort: "uu", q: "", n: 50, op: null }, o); mPrev = null; render(); window.scrollTo(0, 0); }
   /* trạng thái một khách ở ngày T */
   function stOf(l, c, T, useRes) {
     var k = kOf(c), A = useRes ? (l.res || {})[k] : null, last = A && A.length ? A[A.length - 1] : null;
-    var p = paidOf(l, c, k) || selfPaid(A), o = { k: k, paid: p, last: last, C: c[3], tag: "", cls: "" };
+    var p = paidOf(l, c, k) || selfPaid(A), o = { k: k, paid: p, last: last, C: c[3], T0: T, tag: "", cls: "" };
     if (p) { o.tag = (selfPaid(A) && !paidOf(l, c, k)) ? "Báo đã trả" : "Đã trả"; o.cls = "ok"; return o; }
     if (last && last.kq === "hen" && last.hen) { var hn = dnIso(last.hen); o.hen = hn; if (hn >= T) { o.tag = "Hẹn " + ds(hn); o.cls = "bl"; o.st = "hen"; } else { o.tag = "Lỡ hẹn " + ds(hn); o.cls = "bad"; o.st = "lo"; } }
     else if (last && last.kq === "kn") { o.tag = "Không nghe " + ds(last.d); o.cls = "wn"; o.st = "kn"; }
@@ -426,7 +427,7 @@
   }
   function brMatch(f, o) {
     if (f === "all") return true; if (f === "paid") return o.paid; if (o.paid) return false;
-    if (f === "owe") return true; if (f === "soon") return o.soon; return o.st === f;
+    if (f === "owe") return true; if (f === "soon") return o.soon; if (f === "blk") return o.C < o.T0; return o.st === f;
   }
   /* nhãn CNKD khi GĐKV, NVKDĐB xem cả đơn vị */
   function brRows(l, rows, T, useRes, cnOf) {
@@ -440,7 +441,7 @@
       if (brMatch(br.f, o)) { o.c = c; out.push(o); }
     });
     var srt = {
-      uu: function (a, b) { return (a.paid - b.paid) || (b.st === "lo") - (a.st === "lo") || risk(b) - risk(a) || b.c[2] - a.c[2]; },
+      uu: function (a, b) { return (a.paid - b.paid) || (b.c[3] < T) - (a.c[3] < T) || (b.st === "lo") - (a.st === "lo") || risk(b) - risk(a) || b.c[2] - a.c[2]; },
       tien: function (a, b) { return (a.paid - b.paid) || b.c[2] - a.c[2]; },
       chan: function (a, b) { return a.c[3] - b.c[3] || b.c[2] - a.c[2]; },
       tb: function (a, b) { var x = String(a.c[0] || a.c[1]), y = String(b.c[0] || b.c[1]); return x < y ? -1 : x > y ? 1 : 0; }
@@ -498,9 +499,9 @@
   }
   /* các nhóm cần theo dõi: lỡ hẹn, đã hẹn, không nghe máy, chưa liên hệ, sắp chặn */
   function followHtml(l, rows, T, useRes) {
-    var n = { lo: 0, hen: 0, kn: 0, chua: 0, soon: 0, kt: 0 };
-    rows.forEach(function (c) { var o = stOf(l, c, T, useRes); if (o.paid) return; if (n[o.st] != null) n[o.st]++; if (o.soon) n.soon++; });
-    var it = [["lo", "Lỡ hẹn trả, chưa trả", "bad"], ["soon", "Sắp đến ngày chặn (3 ngày tới), còn nợ", "wn"], ["hen", "Đã hẹn trả, đang chờ", "bl"], ["kn", "Không nghe máy, chưa trả", "wn"], ["chua", "Còn nợ, chưa liên hệ lần nào", ""], ["kt", "Cần kiểm tra (cắt hủy, lỗi, từ chối)", "bad"]]
+    var n = { blk: 0, lo: 0, hen: 0, kn: 0, chua: 0, soon: 0, kt: 0 };
+    rows.forEach(function (c) { var o = stOf(l, c, T, useRes); if (o.paid) return; if (n[o.st] != null) n[o.st]++; if (o.soon) n.soon++; if (c[3] < T) n.blk++; });
+    var it = [["blk", "Đã qua ngày chặn, còn nợ: xử lý trước", "bad"], ["lo", "Lỡ hẹn trả, chưa trả", "bad"], ["soon", "Sắp đến ngày chặn (3 ngày tới), còn nợ", "wn"], ["hen", "Đã hẹn trả, đang chờ", "bl"], ["kn", "Không nghe máy, chưa trả", "wn"], ["chua", "Còn nợ, chưa liên hệ lần nào", ""], ["kt", "Cần kiểm tra (cắt hủy, lỗi, từ chối)", "bad"]]
       .filter(function (x) { return (useRes || !BF_RES[x[0]]) && n[x[0]]; });
     if (!it.length) return "";
     return '<div class="days"><h3>Cần theo dõi</h3><div class="grp">' + it.map(function (x) { return '<button data-br="' + x[0] + '"><span><b class="gn">' + esc(x[1]) + '</b></span><span class="gu"><em class="st ' + x[2] + '">' + fmt(n[x[0]]) + "</em></span>" + ic("right", "chv") + "</button>"; }).join("") + "</div></div>";
@@ -572,7 +573,7 @@
     var pend = all.filter(function (x) { return !x.r; }), dn = all.filter(function (x) { return x.r; });
     badge(pend.filter(function (x) { return x.it.g < 5; }).length);
     h += perfHtml(P, T, false);
-    var GN = ["Lỡ hẹn trả", "Sắp đến ngày chặn (3 ngày tới)", "Đã qua ngày chặn, còn nợ", "Còn nợ, chưa đến ngày chặn", "", "Đã hẹn trả, đang chờ"], lastG = -1;
+    var GN = ["Đã qua ngày chặn, còn nợ: xử lý trước", "Lỡ hẹn trả", "Sắp đến ngày chặn (3 ngày tới)", "Còn nợ, chưa đến ngày chặn", "", "Đã hẹn trả, đang chờ"], lastG = -1;
     if (!pend.length) h += '<div class="empty"><div class="eic ok">' + ic("okc") + '</div><b style="color:var(--ink);font-size:17px">Không còn khách nợ cần xử lý</b><button class="big" data-send>Gửi kết quả</button></div>';
     h += pend.map(function (x, k) { var hd = ""; if (x.it.g !== lastG) { lastG = x.it.g; hd = '<div class="gh">' + GN[x.it.g] + " · " + pend.filter(function (y) { return y.it.g === x.it.g; }).length + " khách</div>"; } return hd + cardHtml(x.it, x.i, k + 1, null); }).join("");
     if (dn.length) h += '<details class="donebox"' + (doneOpen ? " open" : "") + '><summary><span>' + ic("check") + " Đã liên hệ hôm nay: " + dn.length + " khách</span>" + ic("down", "chev") + "</summary>" + dn.map(function (x, k) { return cardHtml(x.it, x.i, k + 1, x.r); }).join("") + "</details>";
@@ -769,7 +770,7 @@
     return '<div class="calls">' + ps.map(function (p) { return '<a class="callb" href="tel:' + esc(p) + '">' + ic("phone") + "<span>Gọi " + esc(mask(p)) + "</span></a>"; }).join("") + "</div>";
   }
   function cardHtml(it, i, k, r, ro) {
-    var lv = it.rr >= 70 ? "h" : it.rr >= 40 ? "m" : "";
+    var lv = it.g === 0 || it.rr >= 70 ? "h" : it.rr >= 40 ? "m" : "";
     var more = [];
     if (it.quen) more.push("Thường trả ngày <b>" + esc(it.quen) + "</b>");
     more.push(esc(it.nhom) + (it.rr != null ? " · khả năng trả chậm " + it.rr + "%" : ""));
