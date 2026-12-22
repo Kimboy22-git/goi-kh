@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-23";
+  var APPV = "goi-ftth-24";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -204,6 +204,8 @@
     }).join(" · ");
   }
   var STOP = /cắt hủy|lỗi dịch vụ|từ chối/i;
+  /* lượt sát ngày chặn; file tạo bằng bản cũ (trước 21/12) không có lượt này cho nhóm DH: lấy ngày làm việc trước ngày chặn */
+  function bT(M, c) { if (c[8] >= 0) return c[8]; var C = c[3]; if (!(C > M.first)) return -1; var t = C - 1; for (var z = 0; z < 7 && isOff(M, t); z++) t--; return t >= M.first ? t : -1; }
   /* danh sách 1 ngày: cùng quy tắc với công cụ máy tính */
   function dayList(l, rows, day, useRes, catchup) {
     var M = l.meta, out = { list: [], wait: 0 }, win0 = catchup ? Math.max(day - 3, l.start || day) : day;
@@ -219,12 +221,12 @@
       /* đã qua ngày chặn mà chưa liên hệ lần nào trong tháng: vẫn đưa vào danh sách, không để sót khách còn nợ */
       if (catchup && day >= C && !R && !(pk && pk.z === 0)) pk = { t: day, z: 1, miss: 1 };
       if (day < C) { /* lượt trước chặn chỉ còn giá trị khi chưa tới ngày chặn */
-        add(c[8], 2); /* mọi khách còn nợ đều có lượt sát ngày chặn (kể cả nhóm DH) */
+        add(bT(M, c), 2); /* mọi khách còn nợ đều có lượt sát ngày chặn (kể cả nhóm DH) */
         add(c[6], 3); add(c[7], 4);
       }
       var how = "goi", ly = "", pri = 0, rr = null;
       if (pk) {
-        if (pk.z === 0) ly = "Chốt cuối tháng, đã qua ngày chặn";
+        if (pk.z === 0) { var b0 = bT(M, c); ly = "Liên hệ lại cuối tháng: đã qua ngày chặn mà chưa trả" + (b0 >= 0 ? " (đã có lịch trước chặn " + ds(b0) + ")" : ""); }
         else if (pk.z === 1) ly = pk.miss ? "Đã qua ngày chặn, chưa liên hệ lần nào" : "Đã qua ngày chặn 2 ngày";
         else if (pk.z === 2) ly = (C - day <= 1 ? "Mai là ngày chặn" : "Còn " + (C - day) + " ngày đến ngày chặn") + (s === "DH" ? (quen >= 0 && quen < day ? ", đã qua ngày hay trả" : ", nhắc trả trước chặn") : "");
         else if (pk.z === 3) ly = s === "MOI" ? "Khách mới: hướng dẫn cách trả" : s === "NO" ? "Tháng trước chưa trả: liên hệ sớm" : s === "TT" ? "Có tháng trả chậm: nhắc trước ngày chặn" : "Hay trả chậm: liên hệ sớm";
@@ -257,7 +259,7 @@
   }
   function nextTouch(l, c, T) {
     var M = l.meta, s = M.seg[c[4]], C = c[3], ts = [c[6], c[7]];
-    ts.push(c[8]);
+    ts.push(bT(M, c));
     ts = ts.filter(function (t) { return t < C; }).concat([c[9]]);
     if (C < M.T4) ts.push(M.T4);
     ts = ts.filter(function (t) { return t >= T; }).sort(function (a, b) { return a - b; });
@@ -423,7 +425,7 @@
   }
   function previewHtml(l, rows, useRes) {
     var D = dayList(l, rows, mPrev, useRes, false), its = D.list.map(function (it) { return adapt(l, it); });
-    return '<button class="ghost" id="pvBack" style="margin-top:6px">' + ic("back") + ' Quay lại</button><div class="meta" style="margin:8px 2px">Ngày ' + wd(mPrev) + " " + ds(mPrev) + ": " + D.list.length + " khách đến lịch nếu đến lúc đó vẫn chưa trả. Ước tính còn khoảng " + D.est + " khách thật sự phải liên hệ.</div>" +
+    return '<button class="ghost" id="pvBack" style="margin-top:6px">' + ic("back") + ' Quay lại</button><div class="meta" style="margin:8px 2px">Ngày ' + wd(mPrev) + " " + ds(mPrev) + ": " + D.list.length + " khách đến lịch nếu đến lúc đó vẫn chưa trả. Ước tính còn khoảng " + D.est + " khách thật sự phải liên hệ." + (mPrev >= l.meta.T4 ? " Đây là lần liên hệ lại cuối tháng cho khách đã qua ngày chặn mà vẫn chưa trả; mọi khách đều đã có lịch liên hệ trước ngày chặn." : "") + "</div>" +
       (its.length ? its.map(function (it, k) { return cardHtml(it, k, k + 1, null, true); }).join("") : '<div class="empty">Ngày này không có khách đến lịch.</div>');
   }
   function renderMonth(l) {
