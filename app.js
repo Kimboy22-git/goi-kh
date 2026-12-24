@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-31";
+  var APPV = "goi-ftth-32";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -462,12 +462,13 @@
   }
   /* nhãn CNKD khi GĐKV, NVKDĐB xem cả đơn vị */
   function brRows(l, rows, T, useRes, cnOf) {
-    var M = l.meta, q = br.q.trim().toLowerCase().replace(/\s+/g, ""), out = [], cnt = {};
+    var M = l.meta, q = br.q.trim().toLowerCase().replace(/\s+/g, ""), out = [], cnt = {}, sc = { "": 0 };
     Object.keys(BF).forEach(function (f) { cnt[f] = 0; });
     rows.forEach(function (c) {
-      if (br.seg && M.seg[c[4]] !== br.seg) return;
       if (q && (String(c[0]) + " " + String(c[1]).replace(/[,\s]/g, "") + " " + String(c[13] || "") + " " + (cnOf ? cnOf.get(c) || "" : "")).toLowerCase().indexOf(q) < 0) return;
-      var o = stOf(l, c, T, useRes);
+      var o = stOf(l, c, T, useRes), sg = M.seg[c[4]];
+      if (brMatch(br.f, o)) { sc[""]++; sc[sg] = (sc[sg] || 0) + 1; } /* số khách mỗi nhóm theo tình trạng đang chọn */
+      if (br.seg && sg !== br.seg) return;
       Object.keys(BF).forEach(function (f) { if (brMatch(f, o)) cnt[f]++; });
       if (brMatch(br.f, o)) { o.c = c; out.push(o); }
     });
@@ -479,19 +480,20 @@
     };
     function risk(o) { if (o.r == null) o.r = o.paid ? -1 : riskOf(M, M.seg[o.c[4]], o.c[3], o.c[5], Math.max(T, M.first)); return o.r; }
     out.sort(srt[br.sort] || srt.uu);
-    return { list: out, cnt: cnt };
+    return { list: out, cnt: cnt, sc: sc };
   }
   function brHtml(l, rows, T, useRes, cnOf) {
     var M = l.meta, R = brRows(l, rows, T, useRes, cnOf), list = R.list, owe = 0;
     list.forEach(function (o) { if (!o.paid) owe += o.c[2]; });
     var segs = M.seg.filter(function (s, j) { return rows.some(function (c) { return c[4] === j; }); });
     var h = '<button class="ghost" id="brBack" style="margin-top:6px">' + ic("back") + " Tổng quan</button>";
+    var on = (br.f !== "all" ? 1 : 0) + (br.seg ? 1 : 0);
     h += '<div class="brh"><b>' + esc(br.seg ? M.segName[br.seg] : "Tất cả nhóm") + (br.f !== "all" ? " · " + esc(BF[br.f]) : "") + '</b><span>' + fmt(list.length) + " thuê bao" + (owe ? " · còn nợ " + money(owe) : "") + "</span></div>";
-    h += '<div class="qwrap">' + ic("search") + '<input id="brQ" class="qin" placeholder="Tìm trong danh sách này" value="' + esc(br.q) + '"></div>';
-    h += '<div class="fch">' + Object.keys(BF).filter(function (f) { return useRes || !BF_RES[f]; }).map(function (f) {
+    h += '<div class="qwrap">' + ic("search") + '<input id="brQ" class="qin" placeholder="Tìm số thuê bao, mã HĐ' + (cnOf ? ", tên CNKD" : "") + '" value="' + esc(br.q) + '"></div>';
+    h += '<div class="flt"><div class="flh"><span>Tình trạng</span></div><div class="fch fst">' + Object.keys(BF).filter(function (f) { return (useRes || !BF_RES[f]) && (f === "all" || f === br.f || R.cnt[f]); }).map(function (f) {
       return '<button data-bf="' + f + '" class="' + (br.f === f ? "on" : "") + '">' + esc(BF[f]) + " <small>" + fmt(R.cnt[f]) + "</small></button>"; }).join("") + "</div>";
-    h += '<div class="fch">' + ['<button data-bg="" class="' + (!br.seg ? "on" : "") + '">Tất cả nhóm</button>'].concat(segs.map(function (s) { return '<button data-bg="' + esc(s) + '" class="' + (br.seg === s ? "on" : "") + '">' + esc(M.segName[s]) + "</button>"; })).join("") + "</div>";
-    h += '<div class="srt"><span>Sắp xếp</span><select id="brS">' + Object.keys(BS).map(function (k) { return '<option value="' + k + '"' + (br.sort === k ? " selected" : "") + ">" + BS[k] + "</option>"; }).join("") + "</select></div>";
+    h += '<div class="flh"><span>Nhóm khách</span></div><div class="fch fsg">' + ['<button data-bg="" class="' + (!br.seg ? "on" : "") + '">Tất cả nhóm <small>' + fmt(R.sc[""]) + "</small></button>"].concat(segs.map(function (s) { return '<button data-bg="' + esc(s) + '" class="' + (br.seg === s ? "on" : "") + '">' + esc(M.segName[s]) + " <small>" + fmt(R.sc[s] || 0) + "</small></button>"; })).join("") + "</div>";
+    h += '<div class="flf"><div class="srt"><span>Sắp xếp</span><select id="brS">' + Object.keys(BS).map(function (k) { return '<option value="' + k + '"' + (br.sort === k ? " selected" : "") + ">" + BS[k] + "</option>"; }).join("") + "</select></div>" + (on ? '<button class="flx" id="brClr">Bỏ lọc</button>' : "") + "</div></div>";
     VIEW = [];
     if (!list.length) h += '<div class="empty">Không có thuê bao nào phù hợp.</div>';
     else h += '<div class="rl">' + list.slice(0, br.n).map(function (o) {
@@ -525,6 +527,7 @@
     $("brS").onchange = function () { br.sort = $("brS").value; br.op = null; render(); };
     document.querySelectorAll("[data-bf]").forEach(function (b) { b.onclick = function () { br.f = b.getAttribute("data-bf"); br.n = 50; br.op = null; render(); }; });
     document.querySelectorAll("[data-bg]").forEach(function (b) { b.onclick = function () { br.seg = b.getAttribute("data-bg"); br.n = 50; br.op = null; render(); }; });
+    if ($("brClr")) $("brClr").onclick = function () { br.f = "all"; br.seg = ""; br.q = ""; br.n = 50; br.op = null; render(); };
     document.querySelectorAll("[data-rk]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-rk"); br.op = br.op === k ? null : k; var y = window.scrollY; render(); window.scrollTo(0, y); }; });
     if ($("brMore")) $("brMore").onclick = function () { br.n += 50; var y = window.scrollY; render(); window.scrollTo(0, y); };
   }
