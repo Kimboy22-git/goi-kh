@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-30";
+  var APPV = "goi-ftth-31";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -304,6 +304,9 @@
     P.mocN = Math.ceil(P.n * KPI_KH * kt.moc - 1e-9);
     P.thieu = conThieu(P.n, KPI_KH, kt.moc, P.lk, true);
     if (T > Dd && T <= M.last) P.kht = khHomNay(P.n, KPI_KH, kt.moc, P.lk, kt.rem, true);
+    else if (Dd >= M.first && Dd < M.last) { var kn = khung(M, Dd + 1); P.khm = khHomNay(P.n, KPI_KH, kn.moc, P.lk, kn.rem, true); P.khmD = Dd + 1; } /* số liệu đã là hôm nay: kế hoạch ngày kế tiếp */
+    /* tiến độ theo thang KPI tháng = 100% (KPI 99,4% số thuê bao đầu kỳ) */
+    P.kpiN = Math.ceil(P.n * KPI_KH - 1e-9); P.kpi = P.kpiN ? P.lk / P.kpiN * 100 : 0; P.mocP = kt.moc * 100;
     /* mức cảnh báo: đỏ = ngày trước chưa đạt KH (hoặc hôm nay phải thu nhiều hơn số khách còn nợ); xanh = ngày trước đạt / đã đủ mốc; vàng = còn thiếu mốc mà chưa chấm được ngày trước */
     P.lv = P.thieu <= 0 ? "ok" : P.kqd === "Chưa đạt" ? "bad" : P.kqd ? "ok" : "wn";
     if (P.thieu > P.n - P.lk) P.lv = "bad";
@@ -312,17 +315,22 @@
   function pc(x) { return (Math.round(x * 10) / 10).toLocaleString("vi-VN") + "%"; }
   /* thẻ tóm tắt đầu màn hình: vòng % đã thu + đầu kỳ / đã thu / còn nợ */
   function heroHtml(P, self) {
-    var owe = P.n - P.lk - (self ? P.self : 0), pct = P.n ? (P.n - owe) / P.n * 100 : 0, col = P.lv === "ok" ? "var(--ok)" : P.lv === "wn" ? "var(--warn)" : "var(--red)";
-    return '<div class="hs"><div class="ring" style="--p:' + Math.min(100, pct).toFixed(1) + ";--c:" + col + '"><div><b>' + pc(pct) + '</b><small>đã thu</small></div></div><div class="hst">' +
+    var owe = P.n - P.lk - (self ? P.self : 0), pct = P.kpi, col = P.lv === "ok" ? "var(--ok)" : P.lv === "wn" ? "var(--warn)" : "var(--red)";
+    return '<div class="hs"><div class="ring" style="--p:' + Math.min(100, pct).toFixed(1) + ";--c:" + col + '"><div><b>' + pc(pct) + '</b><small>KPI tháng</small></div></div><div class="hst">' +
       '<div data-hb="all"><span>Đầu kỳ</span><b>' + fmt(P.n) + '</b><small>thuê bao</small></div><div data-hb="paid"><span>Đã thu</span><b class="g">' + fmt(P.n - owe) + '</b><small>thuê bao</small></div><div data-hb="owe"><span>Còn nợ</span><b class="r">' + fmt(owe) + "</b><small>" + money(P.mOwe) + "</small></div></div></div>";
   }
   function stTitle(P) { return P.thieu <= 0 ? "Đã đạt mốc" : P.lv === "bad" ? "Đang kém, cần đi thu ngay" : P.lv === "wn" ? "Chưa đạt mốc, cần đẩy nhanh" : "Đạt kế hoạch ngày, chưa đủ mốc"; }
+  /* thanh tiến độ theo thang KPI tháng = 100%, vạch = mốc của khung ngày (55/80/95/100%) */
+  function kpiBar(P) {
+    return '<div class="bar2"><i style="width:' + Math.min(100, P.kpi) + '%"></i><em style="left:' + Math.min(100, P.mocP) + '%"></em></div><div class="bl2"><span>Đạt <b>' + pc(P.kpi) + "</b> KPI tháng (" + fmt(P.lk) + "/" + fmt(P.kpiN) + ")</span><span>Mốc đến " + ds(P.kt.end) + ": <b>" + Math.round(P.mocP) + "%</b></span></div>";
+  }
   /* thẻ gọn ở đầu danh sách Hôm nay */
   function todayHtml(P, T) {
     var kt = P.kt, big = P.kht != null ? P.kht : Math.max(0, P.thieu);
     var h = '<div class="tdy ' + P.lv + '"><div class="tdt">' + ic(P.lv === "ok" ? "okc" : "alert") + "<span>" + stTitle(P) + "</span></div>";
     h += '<div class="tdn"><b>' + fmt(big) + "</b><span>" + (P.kht != null ? "thuê bao cần thu hôm nay" : P.thieu > 0 ? "thuê bao còn thiếu để đạt mốc" : "đã đủ mốc " + Math.round(kt.moc * 100) + "% KPI") + "</span></div>";
     if (P.thieu > 0) h += '<div class="tdl">Thiếu <b>' + fmt(P.thieu) + "</b> thuê bao để đạt mốc " + Math.round(kt.moc * 100) + "% KPI (" + fmt(P.mocN) + ") đến hết " + ds(kt.end) + (kt.rem > 0 ? " · còn " + kt.rem + " ngày" : "") + "</div>";
+    h += kpiBar(P);
     if (P.kqd) h += '<div class="tdl">Ngày ' + ds(P.Dd) + ": " + (P.kqd === "Đạt mốc" ? "đã đủ mốc" : "thu " + fmt(P.tn) + "/" + fmt(P.khd) + " (" + pc(P.thd) + ")") + ' <em class="st ' + (P.kqd === "Chưa đạt" ? "bad" : "ok") + '">' + P.kqd + "</em></div>";
     return h + "</div>";
   }
@@ -342,8 +350,8 @@
     if (P.soon) al.push("<b>" + fmt(P.soon) + "</b> khách bị chặn trong 3 ngày tới (" + money(P.soonM) + ")");
     if (al.length) h += '<ul class="pfl">' + al.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
     if (full) {
-      h += '<div class="pfb"><div><span>Mốc đến ' + ds(kt.end) + "</span><b>" + fmt(P.mocN) + "</b><small>" + Math.round(kt.moc * 100) + '% × KPI 99,4%</small></div><div><span>Còn thiếu</span><b>' + fmt(Math.max(0, P.thieu)) + '</b><small>thuê bao</small></div><div><span>KH hôm nay</span><b>' + (P.kht != null ? fmt(P.kht) : "-") + "</b><small>thuê bao</small></div></div>";
-      h += '<div class="bar2"><i style="width:' + Math.min(100, P.pct) + '%"></i><em style="left:' + Math.min(100, P.mocN / Math.max(1, P.n) * 100) + '%"></em></div><div class="bl2"><span>Đã thu ' + pc(P.pct) + " (" + fmt(P.lk) + "/" + fmt(P.n) + ")</span><span>Mốc " + pc(P.mocN / Math.max(1, P.n) * 100) + "</span></div>";
+      h += '<div class="pfb"><div><span>Mốc đến ' + ds(kt.end) + "</span><b>" + Math.round(kt.moc * 100) + "%</b><small>" + fmt(P.mocN) + ' thuê bao</small></div><div><span>Còn thiếu</span><b>' + fmt(Math.max(0, P.thieu)) + '</b><small>thuê bao</small></div><div><span>' + (P.kht == null && P.khm != null ? "KH ngày " + ds(P.khmD) : "KH hôm nay") + '</span><b>' + (P.kht != null ? fmt(P.kht) : P.khm != null ? fmt(P.khm) : "-") + "</b><small>thuê bao</small></div></div>";
+      h += kpiBar(P) + '<div class="bl2"><span>Đã thu ' + pc(P.pct) + " số thuê bao đầu kỳ. KPI tháng = 99,4% đầu kỳ = " + fmt(P.kpiN) + " thuê bao.</span></div>";
       h += '<div class="pfm" style="margin-top:6px;color:var(--muted)">Số liệu lũy kế đến ngày ' + ds(P.Dd) + "." + (P.tnOk ? " Thu trong ngày " + ds(P.Dd) + ": " + fmt(P.tn) + " thuê bao." : " Chưa chấm được kế hoạch ngày trước vì cần file cập nhật đã trả của 2 ngày liền nhau.") + (P.self ? " Ngoài ra có " + fmt(P.self) + ' khách TVV ghi "Đã trả rồi", chờ số liệu xác nhận.' : "") + "</div>";
       if (P.lm != null) h += '<div class="pfm" style="margin-top:6px">Cùng kỳ ' + esc(P.lmLab) + ": " + pc(P.lm) + " thuê bao đã trả. " + (P.pct >= P.lm ? "Tháng này đang tốt hơn." : "Tháng này đang <b>chậm hơn " + pc(P.lm - P.pct) + "</b>.") + "</div>";
     }
@@ -665,8 +673,8 @@
       $("sub").innerHTML = '<div class="hsr">' + esc((l.rl ? l.rl + " · " : "") + dvName(l.cn) + " · " + l.cns.length + " CNKD") + "</div>" + heroHtml(PU, false);
       $("main").innerHTML = perfHtml(PU, T, true, "Đơn vị") +
         '<button class="ghost" data-br="owe">' + ic("list") + " Xem danh sách thuê bao của đơn vị</button>" +
-        '<div class="days"><h3>CNKD theo tiến độ thu (kém nhất ở trên)</h3><div class="meta" style="margin:-2px 0 6px">' + (nb ? "<b style=\"color:var(--red)\">" + nb + " CNKD</b> chưa đạt (" + Math.round(PU.kt.moc * 100) + "% KPI đến hết ngày " + ds(PU.kt.end) + ")." : "Mọi CNKD đều đạt.") + '</div><div class="grp">' +
-        PS.map(function (q, r) { var cl = q.lv === "ok" ? "ok" : q.lv === "wn" ? "wn" : "bad"; return '<button class="cnr ' + cl + '" data-cn="' + q.i + '"><div class="cnt"><span class="rk">' + (r + 1) + "</span><b>" + esc(q.c.ten || q.c.cn) + '</b><em class="st ' + cl + '">' + pc(q.pct) + '</em></div><div class="bar2"><i style="width:' + Math.min(100, q.pct) + '%"></i><em style="left:' + Math.min(100, q.mocN / Math.max(1, q.n) * 100) + '%"></em></div><div class="cnm">Đầu kỳ ' + fmt(q.n) + " · còn nợ " + fmt(q.n - q.lk) + (q.blk ? ' · <span class="r">' + fmt(q.blk) + " qua chặn</span>" : "") + (q.soon ? " · " + fmt(q.soon) + " sắp chặn" : "") + '</div><div class="cnm"><b>' + (q.thieu <= 0 ? "Đã đạt mốc" : "Thiếu " + fmt(q.thieu) + " TB" + (q.kht != null ? " · hôm nay cần " + fmt(q.kht) : "")) + "</b>" + (q.kqd ? " · " + ds(q.Dd) + " " + q.kqd.toLowerCase() : "") + "</div></button>"; }).join("") + "</div></div>" +
+        '<div class="days"><h3>CNKD theo tiến độ KPI (kém nhất ở trên)</h3><div class="meta" style="margin:-2px 0 6px">' + (nb ? "<b style=\"color:var(--red)\">" + nb + " CNKD</b> chưa đạt (" + Math.round(PU.kt.moc * 100) + "% KPI đến hết ngày " + ds(PU.kt.end) + ")." : "Mọi CNKD đều đạt.") + '</div><div class="grp">' +
+        PS.map(function (q, r) { var cl = q.lv === "ok" ? "ok" : q.lv === "wn" ? "wn" : "bad"; return '<button class="cnr ' + cl + '" data-cn="' + q.i + '"><div class="cnt"><span class="rk">' + (r + 1) + "</span><b>" + esc(q.c.ten || q.c.cn) + '</b><em class="st ' + cl + '">' + pc(q.kpi) + ' KPI</em></div><div class="bar2"><i style="width:' + Math.min(100, q.kpi) + '%"></i><em style="left:' + Math.min(100, q.mocP) + '%"></em></div><div class="cnm">Đầu kỳ ' + fmt(q.n) + " · đã thu " + pc(q.pct) + " · còn nợ " + fmt(q.n - q.lk) + (q.blk ? ' · <span class="r">' + fmt(q.blk) + " qua chặn</span>" : "") + (q.soon ? " · " + fmt(q.soon) + " sắp chặn" : "") + '</div><div class="cnm"><b>' + (q.thieu <= 0 ? "Đã đạt mốc" : "Thiếu " + fmt(q.thieu) + " TB" + (q.kht != null ? " · hôm nay cần " + fmt(q.kht) : "")) + "</b>" + (q.kqd ? " · " + ds(q.Dd) + " " + q.kqd.toLowerCase() : "") + "</div></button>"; }).join("") + "</div></div>" +
         '<div class="meta" style="margin-top:10px">Số liệu đã trả đến ngày ' + esc(dm(l.ngay)) + (l.upd ? ", cập nhật ngày " + esc(dm(l.upd)) : "") + ". Kế hoạch ngày: KPI FTTH 99,4% theo thuê bao; mốc đến hết ngày 15 là 55%, ngày 20 là 80%, ngày 25 là 95%, cuối tháng 100% của KPI; phần thiếu dồn sang các ngày sau.</div>";
       document.querySelectorAll("[data-cn]").forEach(function (b) { b.onclick = function () { dvSel = +b.getAttribute("data-cn"); dvTab = "tq"; mPrev = null; br = null; render(); window.scrollTo(0, 0); }; });
       document.querySelectorAll("[data-br]").forEach(function (b) { b.onclick = function () { openBr({ f: b.getAttribute("data-br") }); }; });
