@@ -31,7 +31,7 @@
     } catch (e) { toast("Bộ nhớ đầy, hãy gửi kết quả rồi xoá danh sách cũ"); }
   }
   var SV = {"list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 16v-5M13 16V7M18 16v-8\"/>", "send": "<path d=\"M22 2 11 13\"/><path d=\"M22 2 15 22l-4-9-9-4z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 12 3 3 5-6\"/>", "phoneoff": "<path d=\"M10.7 13.3a16 16 0 0 0 3.4 2.6l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7\"/><path d=\"M22 2 2 22\"/>", "msg": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M8 10h.01M12 10h.01M16 10h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "back": "<path d=\"m15 18-6-6 6-6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "phone": "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.9 9.7a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z\"/>", "cur": "<circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5M21 12H9\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "right": "<path d=\"m9 18 6-6-6-6\"/>"};
-  var APPV = "goi-ftth-34";
+  var APPV = "goi-ftth-35";
   function ic(n, c) { return '<svg class="i' + (c ? " " + c : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SV[n] + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n) { return Math.round(n || 0).toLocaleString("vi-VN"); }
@@ -45,39 +45,77 @@
   /* ---------- mở file do điều hành gửi ---------- */
   var ROLE = { tvv: "TVV", tdv: "GĐKV hoặc NVKDĐB" };
   function roleName(u) { return (u.vt === "tdv" && u.rl) || ROLE[u.vt] || ""; }
+  /* mở một file danh sách (xlsx có sheet _data): từ máy hoặc tải từ link nguồn dữ liệu */
+  function openBuf(name, b) {
+    var d;
+    try {
+      var wb = XLSX.read(new Uint8Array(b), { type: "array" });
+      var ws = wb.Sheets["_data"]; if (!ws) throw new Error(wb.Sheets["KetQua"] ? "Đây là file kết quả, hãy gửi lại cho điều hành." : "File này không phải danh sách gọi.");
+      var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true }), js = rows.map(function (r) { return r[0] || ""; }).join("");
+      d = JSON.parse(js); if (d.app !== "goi-ftth") throw new Error("Sai loại file.");
+    } catch (e) { return Promise.reject(e); }
+    if (d.v >= 4) return openV4(d); // file cả tháng hoặc file cập nhật đã trả
+    if (d.v >= 3 && d.users) return openLocked(d); // file đã khoá theo mã PIN
+    if (d.lists) { // v2: chưa khoá, mỗi CNKD một danh sách
+      var me = st.me && d.lists.filter(function (x) { return x.cn.toLowerCase() === st.me.toLowerCase(); })[0];
+      var pickIt = me ? Promise.resolve(me) : pick(d, d.lists.map(function (x) { return { ma: x.cn, ten: "", vt: "tvv", n: (x.items || []).length, x: x }; })).then(function (e) { if (e) st.me = e.ma; return e && e.x; });
+      return pickIt.then(function (x) { if (!x) return null; put(d, x); return x.cn + "|" + d.ngay; });
+    }
+    put(d, d); return Promise.resolve(d.cn + "|" + d.ngay);
+  }
+  function opened(n, last, msg) { if (n) { st.active = last; prune(); save(); tab = "lh"; dvSel = null; mPrev = null; br = null; render(); window.scrollTo(0, 0); toast(msg || "Đã mở " + n + " danh sách"); } else render(); }
   $("file").onchange = function () {
     var fs = Array.prototype.slice.call($("file").files); $("file").value = "";
     var ok = 0, last = null;
-    function done() { if (ok) { st.active = last; prune(); save(); tab = "lh"; dvSel = null; mPrev = null; br = null; render(); window.scrollTo(0, 0); toast("Đã mở " + ok + " danh sách"); } else render(); }
     (function next() {
-      if (!fs.length) return done();
+      if (!fs.length) return opened(ok, last);
       var f = fs.shift();
       f.arrayBuffer().then(function (b) {
-        var d;
-        try {
-          var wb = XLSX.read(new Uint8Array(b), { type: "array" });
-          var ws = wb.Sheets["_data"]; if (!ws) throw new Error(wb.Sheets["KetQua"] ? "Đây là file kết quả, hãy gửi lại cho điều hành." : "File này không phải danh sách gọi.");
-          var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true }), js = rows.map(function (r) { return r[0] || ""; }).join("");
-          d = JSON.parse(js); if (d.app !== "goi-ftth") throw new Error("Sai loại file.");
-        } catch (e) { alert(f.name + ": " + (e.message || e)); return next(); }
-        if (d.v >= 4) { // file cả tháng hoặc file cập nhật đã trả
-          openV4(d).then(function (id) { if (id) { ok++; last = id; } next(); }, function (e) { alert(f.name + ": " + (e.message || e)); next(); });
-          return;
-        }
-        if (d.v >= 3 && d.users) { // file đã khoá theo mã PIN
-          openLocked(d).then(function (id) { if (id) { ok++; last = id; } next(); }, function (e) { alert(f.name + ": " + (e.message || e)); next(); });
-          return;
-        }
-        if (d.lists) { // v2: chưa khoá, mỗi CNKD một danh sách
-          var me = st.me && d.lists.filter(function (x) { return x.cn.toLowerCase() === st.me.toLowerCase(); })[0];
-          var pickIt = me ? Promise.resolve(me) : pick(d, d.lists.map(function (x) { return { ma: x.cn, ten: "", vt: "tvv", n: (x.items || []).length, x: x }; })).then(function (e) { if (e) st.me = e.ma; return e && e.x; });
-          pickIt.then(function (x) { if (x) { put(d, x); ok++; last = x.cn + "|" + d.ngay; } next(); });
-          return;
-        }
-        put(d, d); ok++; last = d.cn + "|" + d.ngay; next();
+        openBuf(f.name, b).then(function (id) { if (id) { ok++; last = id; } next(); }, function (e) { alert(f.name + ": " + (e.message || e)); next(); });
       }, function () { alert("Không đọc được file " + f.name + ". Hãy lưu file vào máy rồi mở lại."); next(); });
     })();
   };
+  /* ---------- vào bằng link: điều hành đưa dữ liệu lên một nơi cố định (index.json + file từng khu vực) ----------
+     Link nguồn đặt bằng ?nguon=<địa chỉ thư mục> trên link app (lưu lại trên máy), hoặc SRC_DEFAULT. */
+  var SRC_DEFAULT = "data/", linkOk = false; // thư mục data/ cạnh app: index.json + file từng khu vực
+  (function () { var m = /[?&]nguon=([^&#]+)/.exec(location.search); if (m) { st.src = decodeURIComponent(m[1]).replace(/\/?$/, "/"); save(); try { history.replaceState(null, "", location.pathname); } catch (e) {} } })();
+  function srcBase() { return st.src || SRC_DEFAULT || ""; }
+  function getJson(u) { return fetch(u + (u.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
+  function getBuf(u) { return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); }); }
+  function linkOpen(kvItem, idx, quiet) {
+    var base = srcBase();
+    return getBuf(base + kvItem.f).then(function (b) { return openBuf(kvItem.f, b); }).then(function (id) {
+      if (id) { st.srcKv = kvItem.kv; st.srcNgay = idx.ngay; }
+      opened(id ? 1 : 0, id, quiet ? "Đã cập nhật số liệu ngày " + dm(idx.ngay) : "Đã mở danh sách " + (idx.thang || ""));
+      return id;
+    });
+  }
+  /* màn chọn khu vực */
+  function linkStart() {
+    var base = srcBase(); if (!base) return;
+    $("main").innerHTML = '<div class="empty">Đang tải danh sách khu vực…</div>';
+    getJson(base + "index.json").then(function (idx) {
+      if (!idx || idx.app !== "goi-ftth-index" || !idx.kvs) throw new Error("Link dữ liệu không đúng.");
+      $("nav").style.display = "none"; $("title").textContent = "Chọn khu vực"; $("sub").textContent = "Số liệu ngày " + dm(idx.ngay) + (idx.thang ? " · tháng " + idx.thang : "");
+      $("main").innerHTML = '<div class="start"><h2>Bạn thuộc khu vực nào?</h2><div class="meta">Chọn khu vực, sau đó chọn tên của bạn. Lần sau app tự mở và tự cập nhật số liệu mới.</div>' +
+        '<input id="kvQ" placeholder="Gõ tên khu vực…" style="width:100%;font-size:17px;padding:12px;margin:12px 0;border:1px solid #c9b48a;border-radius:10px;box-sizing:border-box"><div class="days" id="kvL" style="margin-top:0"></div><button class="ghost" id="kvNo">Quay lại</button></div>';
+      var nz = function (x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase(); };
+      var draw = function () { var q = nz($("kvQ").value); $("kvL").innerHTML = idx.kvs.filter(function (k) { return !q || nz(k.kv).indexOf(q) >= 0; }).map(function (k, i) { return '<button data-kvi="' + idx.kvs.indexOf(k) + '"><span>' + esc(k.kv) + '</span><span class="meta">' + (k.n ? fmt(k.n) + " người" : "") + "</span></button>"; }).join("") || '<div class="meta">Không thấy khu vực này.</div>'; };
+      $("kvQ").oninput = draw; draw();
+      $("kvL").onclick = function (e) { var b = e.target.closest("[data-kvi]"); if (!b) return; var k = idx.kvs[+b.getAttribute("data-kvi")]; $("kvL").innerHTML = '<div class="meta">Đang tải ' + esc(k.kv) + "…</div>"; linkOpen(k, idx).catch(function (er) { alert("Không tải được dữ liệu: " + (er.message || er)); render(); }); };
+      $("kvNo").onclick = function () { render(); };
+    }).catch(function (e) { $("main").innerHTML = '<div class="warnb">Không tải được dữ liệu từ link (' + esc(e.message || e) + "). Kiểm tra mạng, hoặc mở bằng file.</div>" + loginHtml(); });
+  }
+  /* tự cập nhật khi điều hành đưa số liệu mới lên link */
+  function linkRefresh(force) {
+    var base = srcBase(); if (!base || !st.srcKv || !st.me) return Promise.resolve(false);
+    return getJson(base + "index.json").then(function (idx) {
+      if (!idx || !idx.kvs) return false;
+      if (!force && st.srcNgay && idx.ngay <= st.srcNgay) return false;
+      var k = idx.kvs.filter(function (x) { return x.kv === st.srcKv; })[0]; if (!k) return false;
+      return linkOpen(k, idx, true).then(function () { return true; });
+    }).catch(function () { if (force) toast("Không tải được số liệu mới"); return false; });
+  }
   function put(d, x) {
     var id = x.cn + "|" + d.ngay, old = st.lists[id];
     st.lists[id] = { cn: x.cn, ten: x.ten || "", kv: d.kv, ngay: d.ngay, items: x.items || [], res: old ? old.res : {}, opened: Date.now() };
@@ -849,8 +887,9 @@
   }
   function loginHtml() {
     return '<div class="login"><div class="lgico">' + ic("lock") + '</div><h2>Gọi KH</h2><div class="meta">Thu cước FTTH · danh sách khách cần liên hệ</div>' +
-      '<ol class="steps"><li><span>Lưu file <b>…_Thang…xlsx</b> điều hành gửi qua Zalo vào máy.</span></li><li><span>Bấm <b>Đăng nhập bằng file</b>, chọn file đó.</span></li><li><span>Chọn tên của bạn và nhập <b>mã PIN</b> (8 ký tự).</span></li></ol>' +
-      '<button class="big" data-open>Đăng nhập bằng file</button><button class="ghost" data-help style="margin:12px auto 0;display:flex">' + ic("help") + " Hướng dẫn chi tiết</button>" +
+      (linkOk ? '<ol class="steps"><li><span>Bấm <b>Vào xem danh sách</b>.</span></li><li><span>Chọn <b>khu vực</b> của bạn.</span></li><li><span>Chọn <b>tên</b> của bạn. Lần sau app tự mở và tự lấy số liệu mới.</span></li></ol>' :
+      '<ol class="steps"><li><span>Lưu file <b>…_Thang…xlsx</b> điều hành gửi qua Zalo vào máy.</span></li><li><span>Bấm <b>Đăng nhập bằng file</b>, chọn file đó.</span></li><li><span>Chọn tên của bạn và nhập <b>mã PIN</b> (8 ký tự).</span></li></ol>') +
+      (linkOk ? '<button class="big" data-link>Vào xem danh sách</button><button class="ghost" data-open>Mở bằng file</button>' : '<button class="big" data-open>Đăng nhập bằng file</button>') + '<button class="ghost" data-help style="margin:12px auto 0;display:flex">' + ic("help") + " Hướng dẫn chi tiết</button>" +
       '<div class="meta" style="margin-top:14px;text-align:center">Dữ liệu chỉ lưu trên điện thoại này. Đăng xuất ở mục Thêm hoặc bấm vào ảnh đại diện.</div></div>';
   }
   function startHtml(back) {
@@ -868,6 +907,7 @@
     var ids = Object.keys(st.lists).sort(function (a, b) { return st.lists[b].ngay.localeCompare(st.lists[a].ngay); });
     if (!st.me && L()) { var l0 = L(); st.me = l0.cn; st.myName = st.myName || l0.ten || ""; if (l0.kind === "dv" || l0.kind === "mdv") st.role = "tdv"; }
     var h = st.me ? '<button class="mi acc" data-acc>' + '<span class="av2">' + esc(initials(st.myName || st.me)) + '</span><span>' + esc(st.myName || st.me) + "<small>" + esc(st.role === "tdv" ? (st.rl || "GĐKV hoặc NVKDĐB") : "TVV") + " · " + esc(st.me) + "</small></span>" + ic("right", "chev") + "</button>" : "";
+    if (linkOk) h += '<button class="mi" data-lref>' + ic("down") + '<span>Lấy số liệu mới nhất<small>Tải lại từ link của điều hành' + (st.srcNgay ? ", đang có số liệu ngày " + dm(st.srcNgay) : "") + "</small></span></button>";
     h += '<button class="mi" data-open>' + ic("folder") + '<span>Mở file<small>File cả tháng, hoặc file cập nhật đã trả do điều hành gửi</small></span></button>';
     if (ids.length > 1) h += '<div class="mh">Danh sách trên máy</div>' + ids.map(function (id) {
       var l = st.lists[id], lab = l.kind === "m" || l.kind === "mdv" ? "cả tháng " + (l.thang || "") : "ngày " + dm(l.ngay);
@@ -885,6 +925,7 @@
     if (e.target === $("dMenu")) { $("dMenu").close(); return; }
     var b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-open")) { $("dMenu").close(); $("file").click(); return; }
+    if (b.hasAttribute("data-lref")) { $("dMenu").close(); if (st.srcKv) linkRefresh(true); else linkStart(); return; }
     if (b.hasAttribute("data-help")) { $("dMenu").close(); help = true; render(); window.scrollTo(0, 0); return; }
     if (b.hasAttribute("data-acc")) { $("dMenu").close(); openAcc(); return; }
     if (b.hasAttribute("data-about")) { $("dMenu").close(); about(); return; }
@@ -956,6 +997,7 @@
   $("main").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-open")) { $("file").click(); return; }
+    if (b.hasAttribute("data-link")) { linkStart(); return; }
     if (b.hasAttribute("data-help")) { help = true; render(); window.scrollTo(0, 0); return; }
     if (b.hasAttribute("data-send")) { $("bSend").onclick(); return; }
     if (b.hasAttribute("data-more")) { var dt = b.nextElementSibling; dt.hidden = !dt.hidden; b.textContent = dt.hidden ? "Xem thêm" : "Ẩn bớt"; return; }
@@ -1052,4 +1094,15 @@
   window.addEventListener("resize", function () { document.documentElement.style.setProperty("--hh", $("hd").offsetHeight + "px"); });
   purgePhones();
   render();
+  /* có dữ liệu trên link: hiện nút "Vào xem danh sách"; đã vào bằng link thì tự lấy số liệu mới */
+  function linkProbe() {
+    if (!srcBase() || location.protocol === "file:") return;
+    getJson(srcBase() + "index.json").then(function (idx) {
+      if (!idx || idx.app !== "goi-ftth-index") return;
+      var was = linkOk; linkOk = true;
+      if (st.srcKv && st.me && (!st.srcNgay || idx.ngay > st.srcNgay)) linkRefresh(); else if (!was && !Object.keys(st.lists).length) render();
+    }, function () {});
+  }
+  linkProbe();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) linkProbe(); });
 })();
